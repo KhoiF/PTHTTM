@@ -1,0 +1,9 @@
+bộ,mô hình,test PR-AUC,test ROC-AUC,test F1,test Precision,test Recall,test Accuracy,test Brier
+full,XGBoost,0.8764 ± 0.0058,0.9771,0.8102,0.9372,0.7135,0.9705,0.0237
+full,MLP đa tầng thuần NumPy,0.8565 ± 0.0070,0.9704,0.7948,0.9321,0.6932,0.9684,0.0256
+full,Decision Tree,0.8592 ± 0.0000,0.9703,0.81,0.9865,0.6871,0.9716,0.0242
+full,Gaussian Naive Bayes,0.4851 ± 0.0000,0.9058,0.5354,0.4398,0.684,0.8953,0.0566
+screening,XGBoost,0.3078 ± 0.0007,0.8274,0.3717,0.32,0.4448,0.8675,0.0693
+screening,MLP đa tầng thuần NumPy,0.3082 ± 0.0024,0.827,0.3752,0.3036,0.4932,0.8551,0.0694
+screening,Decision Tree,0.2849 ± 0.0000,0.817,0.3673,0.2914,0.4969,0.849,0.0703
+screening,Gaussian Naive Bayes,0.2435 ± 0.0000,0.7964,0.3306,0.2809,0.4017,0.8565,0.0724

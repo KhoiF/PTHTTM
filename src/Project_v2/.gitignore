@@ -1,0 +1,33 @@
+# .gitignore riêng của Project_v2 (đường dẫn tính từ thư mục này; dùng được cả khi push riêng thư mục này thành repo)
+
+# ---- Bí mật ---------------------------------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---- Python / Jupyter / hệ điều hành ----------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+
+# ---- Mô hình: chỉ đưa lên 2 mô hình phục vụ để deploy không cần huấn luyện lại -----------------------------------------
+# (.gitignore gốc của repo chặn mọi *.sav; dòng ! dưới đây mở lại đúng 2 file này)
+*.sav
+!dl/models/best_full.sav
+!dl/models/best_screening.sav
+# Kết quả từng lượt Optuna / seed: sinh lại bằng `python -m dl.experiment --feature-set full|screening`
+dl/runs/
+# Thí nghiệm PyTorch cũ (đã bỏ, thay bằng 4 mô hình XGBoost / Gaussian NB / Decision Tree / MLP NumPy)
+dl/runs_torch_old/
+
+# ---- Knowledge Base: nội dung Long Châu / Vinmec / PDF có bản quyền và cache LLM chỉ để ở máy -----------------------------------------
+kb/raw_html/
+kb/cache/
+kb/processed/pages.jsonl
+
+# ---- Dữ liệu chạy ---------------------------------------------------------------------------------------------------
+# trace của Monitoring Agent
+runs/
+eval/results/metrics_log.txt

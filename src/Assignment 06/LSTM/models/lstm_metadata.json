@@ -1,0 +1,47 @@
+{
+  "purpose": "Thi nghiem LSTM bo sung cho Assignment 06; RNN nap lai tu models/ cua tung dataset",
+  "model_config": {
+    "input_size": 1,
+    "hidden_size": 64,
+    "num_layers": 1,
+    "dropout": 0.2
+  },
+  "training_config": {
+    "max_epochs": 250,
+    "min_epochs": 30,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "early_stopping_patience": 25,
+    "seed": 42
+  },
+  "datasets": {
+    "Amazon": {
+      "lookback": 60,
+      "split": {
+        "train": 5299,
+        "validation": 662,
+        "test": 663
+      }
+    },
+    "Avocado": {
+      "lookback": 12,
+      "split": {
+        "train": 13498,
+        "validation": 1727,
+        "test": 1728
+      },
+      "groups": 108
+    }
+  },
+  "artifacts": [
+    "amazon_keras_lstm.weights.h5",
+    "amazon_pytorch_lstm.pt",
+    "avocado_keras_lstm.weights.h5",
+    "avocado_pytorch_lstm.pt"
+  ],
+  "training_device": "mps",
+  "framework_versions": {
+    "torch": "2.14.0",
+    "tensorflow": "2.21.0"
+  }
+}

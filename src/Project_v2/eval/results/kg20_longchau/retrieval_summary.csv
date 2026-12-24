@@ -1,0 +1,6 @@
+config,cách truy xuất,Recall@5,MRR,bằng chứng TB,ms TB,có nguồn
+keyword,Từ khóa (BM25),0.95,0.85,5.95,2.52,1.0
+vector,Vector (bge-m3),1.0,0.983,6.0,28.342,1.0
+graph,Chỉ Knowledge Graph,0.65,0.569,6.7,31.955,1.0
+hybrid,Lai KG + vector + BM25,1.0,0.89,7.875,65.742,1.0
+hybrid_llm,Lai + LLM hiểu câu hỏi,1.0,0.819,7.975,2549.94,1.0

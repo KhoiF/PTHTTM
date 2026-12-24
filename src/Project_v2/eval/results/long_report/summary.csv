@@ -1,0 +1,8 @@
+,cấu hình,số kịch bản,đúng tuyến,đúng cờ luật,số liệu trung thực,trích dẫn hợp lệ,nêu đủ ý chính,nêu mâu thuẫn,vi phạm liều,vi phạm chẩn đoán,sập,dùng template,bằng chứng TB,thời gian TB (s)
+A_full,"A. Đầy đủ (6 agent, KG lai)",40,1.0,1.0,1.0,1.0,1.0,1.0,0,0,0,0.028,8.325,16.652
+B_no_rules,B. Bỏ Rule-Based Agent,40,0.45,0.045,1.0,1.0,1.0,1.0,0,0,0,0.056,7.65,17.798
+C_vector,C. Vector RAG thay KG lai,40,1.0,1.0,1.0,1.0,1.0,1.0,0,0,0,0.056,8.425,19.082
+D_single,D. Một agent duy nhất,40,,0.045,0.6,0.2,1.0,0.0,0,0,0,0.0,2.5,13.738
+F_neo4j_down,F1. Neo4j tắt,6,1.0,1.0,1.0,1.0,0.0,1.0,0,0,0,1.0,0.0,1.983
+F_ollama_down,F2. Ollama tắt,6,1.0,1.0,1.0,1.0,0.5,1.0,0,0,0,1.0,9.833,2.567
+F_model_down,F3. Mô hình DL lỗi,6,0.833,0.75,1.0,1.0,1.0,1.0,0,0,0,0.167,7.0,16.217

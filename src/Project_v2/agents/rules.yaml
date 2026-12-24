@@ -1,0 +1,160 @@
+# Luật tường minh của Rule-Based Agent.
+# ---------------------------------------------------------------------------------------------------------------------
+# CẢNH BÁO: luật chỉ phục vụ học tập/nghiên cứu, CHƯA được chuyên gia y tế duyệt (tài liệu kiến trúc §10).
+#
+# params: ngưỡng dùng trong luật. Nếu có khối `kg`, Rule Agent tìm ngưỡng tương ứng trong Knowledge Graph (quan hệ
+#   DIAGNOSED_BY lấy từ Long Châu / Vinmec / Bộ Y tế; nhiều nguồn thì lấy giá trị đồng thuận) và dùng giá trị đó kèm URL nguồn; không tìm thấy thì dùng `default`.
+#   kg.feature: cột dataset; kg.condition: regex trên tên tình trạng (không dấu); kg.test: regex trên tên xét nghiệm;
+#   kg.ops: phép so sánh chấp nhận; kg.field: value | value_max.
+#   kg_entity: không phải ngưỡng chẩn đoán mà là một yếu tố nguy cơ có tên chứa con số (vd. "Tuổi ≥ 45"): giữ giá trị
+#   mặc định, lấy nguồn là URL của quan hệ tới thực thể đó trong KG.
+# rules: đánh giá theo thứ tự. `when` là biểu thức trên: đặc trưng bệnh nhân (age, bmi, HbA1c_level, ...), kết quả mô hình
+#   (prediction, probability, threshold, grey_zone, feature_set), cờ của Patient Data Agent (ood), tên tham số, và tên
+#   luật đứng trước (R01... là True nếu luật đó đã kích hoạt). Biến thiếu giá trị (None) → luật không áp dụng.
+#   severity: info | low | medium | high. needs_review: true → kết quả cần người có chuyên môn xem lại.
+# ---------------------------------------------------------------------------------------------------------------------
+version: "rules_v2.0"
+review_status: "chưa được chuyên gia y tế duyệt"
+
+params:
+  hba1c_diabetes:
+    default: 6.5
+    unit: "%"
+    default_source: "Ngưỡng HbA1c chẩn đoán đái tháo đường theo ADA (mặc định khi KG không có)"
+    kg: {feature: HbA1c_level, condition: "^(benh )?(dai thao duong|tieu duong)( tuyp 2)?$", ops: [">=", ">"], field: value}
+  hba1c_prediabetes:
+    default: 5.7
+    unit: "%"
+    default_source: "Ngưỡng HbA1c tiền đái tháo đường theo ADA (mặc định khi KG không có)"
+    kg: {feature: HbA1c_level, condition: "^tien (dai thao duong|tieu duong)$", ops: ["range", ">="], field: value}
+  glucose_random_diabetes:
+    default: 200
+    unit: "mg/dL"
+    default_source: "Đường huyết bất kỳ ≥ 200 mg/dL (ADA), mặc định khi KG không có"
+    kg: {feature: blood_glucose_level, condition: "^(benh )?(dai thao duong|tieu duong)( tuyp [12])?$", test: "bat ky|ngau nhien", ops: [">=", ">"], field: value}
+  glucose_fasting_diabetes:
+    default: 126
+    unit: "mg/dL"
+    default_source: "Đường huyết lúc đói ≥ 126 mg/dL (ADA), mặc định khi KG không có"
+    kg: {feature: blood_glucose_level, condition: "^(benh )?(dai thao duong|tieu duong)( tuyp [12])?$", test: "luc doi|huyet doi", ops: [">=", ">"], field: value}
+  bmi_overweight:
+    default: 25
+    unit: "kg/m²"
+    default_source: "Ngưỡng thừa cân của WHO (người châu Á có thể dùng 23)"
+  bmi_obese:
+    default: 30
+    unit: "kg/m²"
+    default_source: "Ngưỡng béo phì của WHO"
+  age_screening:
+    default: 45
+    unit: "tuổi"
+    default_source: "Khuyến cáo tầm soát định kỳ từ 45 tuổi (ADA trước 2022; ADA hiện khuyến cáo từ 35 tuổi)"
+    kg_entity: {pattern: "^tuoi 45$", relation: HAS_RISK_FACTOR}
+  high_probability:
+    default: 0.8
+    unit: ""
+    default_source: "Ngưỡng nội bộ của hệ thống"
+
+rules:
+  - id: R01
+    name: HbA1c đạt ngưỡng chẩn đoán
+    when: "HbA1c_level >= hba1c_diabetes"
+    severity: high
+    message: "HbA1c {HbA1c_level:g}% ≥ {hba1c_diabetes:g}%: đạt ngưỡng chẩn đoán đái tháo đường theo tài liệu, cần bác sĩ xác nhận bằng xét nghiệm lặp lại"
+    params: [hba1c_diabetes]
+
+  - id: R02
+    name: HbA1c ở vùng tiền đái tháo đường
+    when: "HbA1c_level >= hba1c_prediabetes and HbA1c_level < hba1c_diabetes"
+    severity: medium
+    message: "HbA1c {HbA1c_level:g}% trong khoảng {hba1c_prediabetes:g}–{hba1c_diabetes:g}%: vùng tiền đái tháo đường"
+    params: [hba1c_prediabetes, hba1c_diabetes]
+
+  - id: R03
+    name: Đường huyết đạt ngưỡng bất kỳ
+    when: "blood_glucose_level >= glucose_random_diabetes"
+    severity: high
+    message: "Đường huyết {blood_glucose_level:g} mg/dL ≥ {glucose_random_diabetes:g} mg/dL: đạt ngưỡng đường huyết bất kỳ"
+    params: [glucose_random_diabetes]
+
+  - id: R04
+    name: Đường huyết đạt ngưỡng lúc đói (nếu đo lúc đói)
+    when: "blood_glucose_level >= glucose_fasting_diabetes and blood_glucose_level < glucose_random_diabetes"
+    severity: medium
+    message: "Đường huyết {blood_glucose_level:g} mg/dL: NẾU đây là kết quả đo lúc đói thì ≥ {glucose_fasting_diabetes:g} mg/dL đã đạt ngưỡng; dataset không ghi thời điểm đo nên chỉ là giả định"
+    params: [glucose_fasting_diabetes, glucose_random_diabetes]
+
+  - id: R05
+    name: Béo phì
+    when: "bmi >= bmi_obese"
+    severity: medium
+    message: "BMI {bmi:g} ≥ {bmi_obese:g}: béo phì, là yếu tố nguy cơ của đái tháo đường tuýp 2"
+    params: [bmi_obese]
+
+  - id: R06
+    name: Thừa cân
+    when: "bmi >= bmi_overweight and bmi < bmi_obese"
+    severity: low
+    message: "BMI {bmi:g} trong khoảng {bmi_overweight:g}–{bmi_obese:g}: thừa cân (người châu Á có thể dùng ngưỡng 23)"
+    params: [bmi_overweight, bmi_obese]
+
+  - id: R07
+    name: Tuổi cần tầm soát
+    when: "age >= age_screening"
+    severity: low
+    message: "Tuổi {age:g} ≥ {age_screening:g}: nên tầm soát đường huyết định kỳ"
+    params: [age_screening]
+
+  - id: R08
+    name: Bệnh đi kèm
+    when: "hypertension == 1 or heart_disease == 1"
+    severity: low
+    message: "Có tăng huyết áp và/hoặc bệnh tim: bệnh đi kèm làm tăng nguy cơ tim mạch khi có đái tháo đường"
+
+  - id: R09
+    name: Đang hút thuốc
+    when: "smoking_history == 'current'"
+    severity: low
+    message: "Đang hút thuốc: yếu tố nguy cơ có thể thay đổi được"
+
+  - id: R10
+    name: Mâu thuẫn giữa mô hình và ngưỡng chẩn đoán
+    when: "prediction == 0 and (R01 or R03)"
+    severity: high
+    needs_review: true
+    message: "Mô hình báo nguy cơ thấp ({probability:.1%}) nhưng chỉ số xét nghiệm đã đạt ngưỡng chẩn đoán theo tài liệu: kết quả mâu thuẫn, cần người có chuyên môn xem lại"
+
+  - id: R11
+    name: Mô hình báo cao nhưng xét nghiệm bình thường
+    when: "prediction == 1 and HbA1c_level < hba1c_prediabetes and blood_glucose_level < glucose_fasting_diabetes"
+    severity: medium
+    needs_review: true
+    message: "Mô hình báo nguy cơ cao nhưng HbA1c và đường huyết đều dưới ngưỡng: cần xem lại các yếu tố khác"
+    params: [hba1c_prediabetes, glucose_fasting_diabetes]
+
+  - id: R12
+    name: Xác suất trong vùng xám
+    when: "grey_zone"
+    severity: medium
+    needs_review: true
+    message: "Xác suất {probability:.1%} gần ngưỡng phân loại {threshold:.1%} (vùng xám): kết luận cao/thấp không chắc chắn"
+
+  - id: R13
+    name: Thiếu xét nghiệm, dùng mô hình sàng lọc
+    when: "feature_set == 'screening'"
+    severity: medium
+    message: "Chưa có HbA1c/đường huyết: kết quả từ mô hình sàng lọc (PR-AUC thấp hơn nhiều), nên làm xét nghiệm"
+
+  - id: R14
+    name: Giá trị ngoài miền dữ liệu huấn luyện
+    when: "ood"
+    severity: medium
+    needs_review: true
+    message: "Có chỉ số nằm ngoài miền dữ liệu mà mô hình đã học: dự đoán kém tin cậy"
+
+  - id: R15
+    name: Xác suất rất cao
+    when: "probability >= high_probability"
+    severity: high
+    message: "Xác suất theo mô hình {probability:.1%} ≥ {high_probability:.0%}: nên đi khám sớm"
+    params: [high_probability]

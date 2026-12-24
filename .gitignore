@@ -130,3 +130,17 @@ src/Agent 02/data/*
 src/Project/kb/raw_html/
 src/Project/kb/cache/
 src/Project/kb/processed/pages.jsonl
+
+# Project_v2 (chi tiết ở src/Project_v2/.gitignore; nhắc lại ở đây để vẫn chặn dù file con bị đổi)
+# - mật khẩu Neo4j, nội dung trang nguồn có bản quyền, cache LLM, kết quả từng lượt huấn luyện, trace khi chạy
+src/Project_v2/.env
+src/Project_v2/kb/raw_html/
+src/Project_v2/kb/cache/
+src/Project_v2/kb/processed/pages.jsonl
+src/Project_v2/dl/runs/
+src/Project_v2/dl/runs_torch_old/
+src/Project_v2/runs/
+src/Project_v2/eval/results/metrics_log.txt
+# - chỉ đưa lên 2 mô hình phục vụ để deploy không cần huấn luyện lại (mở lại sau luật *.sav ở trên)
+!src/Project_v2/dl/models/best_full.sav
+!src/Project_v2/dl/models/best_screening.sav

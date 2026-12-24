@@ -1,0 +1,40 @@
+{"id": "q01", "question": "Triệu chứng của bệnh tiểu đường là gì?", "gold": ["benh-tieu-duong-289", "trieu-chung-benh-tieu-duong-giai-doan-dau", "tieu-duong-tuyp-2", "tong-quan-ve-benh-dai-thao-duong", "12-trieu-chung-bat-thuong"]}
+{"id": "q02", "question": "Dấu hiệu sớm của tiểu đường giai đoạn đầu", "gold": ["trieu-chung-benh-tieu-duong-giai-doan-dau", "12-trieu-chung-bat-thuong"]}
+{"id": "q03", "question": "Tiểu đường tuýp 1 là gì và nguyên nhân do đâu?", "gold": ["tieu-duong-tuyp-1"]}
+{"id": "q04", "question": "Ai có nguy cơ mắc tiểu đường tuýp 2?", "gold": ["tieu-duong-tuyp-2", "yeu-to-nguy-co-dai-thao-duong", "benh-tieu-duong-289", "tong-quan-ve-benh-dai-thao-duong", "upload/2017/10/15"]}
+{"id": "q05", "question": "Biến chứng thường gặp của bệnh tiểu đường", "gold": ["6-bien-chung-benh-tieu-duong", "benh-tieu-duong-289", "tieu-duong-tuyp-2", "phong-ngua-benh-tieu-duong", "cac-bien-chung-man-tinh", "cac-bien-chung-cap-tinh", "tong-quan-ve-benh-dai-thao-duong"]}
+{"id": "q06", "question": "Bệnh võng mạc do tiểu đường là gì?", "gold": ["6-bien-chung-benh-tieu-duong", "cac-bien-chung-man-tinh", "tong-quan-ve-benh-dai-thao-duong"]}
+{"id": "q07", "question": "Biến chứng thận của đái tháo đường", "gold": ["6-bien-chung-benh-tieu-duong", "benh-tieu-duong-289", "cac-bien-chung-man-tinh", "tong-quan-ve-benh-dai-thao-duong"]}
+{"id": "q08", "question": "Chỉ số HbA1c bình thường là bao nhiêu?", "gold": ["chi-so-hb-a1c-binh-thuong", "huong-dan-cach-doc-chi-so-duong-huyet", "hba1c-trong-benh-dai-thao-duong"]}
+{"id": "q09", "question": "Khi nào nên làm xét nghiệm HbA1c?", "gold": ["chi-so-hb-a1c-binh-thuong", "hba1c-trong-benh-dai-thao-duong"]}
+{"id": "q10", "question": "HbA1c bao nhiêu thì được chẩn đoán đái tháo đường?", "gold": ["chi-so-hb-a1c-binh-thuong", "benh-tieu-duong-289", "tieu-duong-tuyp-2", "chi-so-duong-huyet-tien-tieu-duong", "huong-dan-cach-doc-chi-so-duong-huyet", "hba1c-trong-benh-dai-thao-duong", "xet-nghiem-chan-doan-dai-thao-duong", "tong-quan-ve-benh-dai-thao-duong", "upload/2017/10/15", "upload/2024/3/31"]}
+{"id": "q11", "question": "Chỉ số đường huyết tiền tiểu đường là bao nhiêu?", "gold": ["chi-so-duong-huyet-tien-tieu-duong", "nao-la-tien-dai-thao-duong", "tong-quan-ve-benh-dai-thao-duong", "upload/2017/10/15"]}
+{"id": "q12", "question": "Cách đọc chỉ số đường huyết lúc đói", "gold": ["huong-dan-cach-doc-chi-so-duong-huyet", "chi-so-duong-huyet-tien-tieu-duong", "xet-nghiem-chan-doan-dai-thao-duong", "upload/2017/10/15", "upload/2024/3/31"]}
+{"id": "q13", "question": "Nghiệm pháp dung nạp glucose đường uống là gì?", "gold": ["huong-dan-cach-doc-chi-so-duong-huyet", "chi-so-duong-huyet-tien-tieu-duong", "xet-nghiem-chan-doan-dai-thao-duong", "tong-quan-ve-benh-dai-thao-duong", "upload/2017/10/15"]}
+{"id": "q14", "question": "Đường huyết ngẫu nhiên bao nhiêu là tiểu đường?", "gold": ["huong-dan-cach-doc-chi-so-duong-huyet", "benh-tieu-duong-289", "tieu-duong-tuyp-2", "xet-nghiem-chan-doan-dai-thao-duong", "tong-quan-ve-benh-dai-thao-duong", "upload/2017/10/15"]}
+{"id": "q15", "question": "Hạ đường huyết là gì?", "gold": ["ha-duong-huyet", "cac-trieu-chung-tut-duong-huyet"]}
+{"id": "q16", "question": "Triệu chứng hạ đường huyết", "gold": ["ha-duong-huyet", "cac-trieu-chung-tut-duong-huyet"]}
+{"id": "q17", "question": "Cách xử trí khi bị hạ đường huyết", "gold": ["ha-duong-huyet", "cac-trieu-chung-tut-duong-huyet"]}
+{"id": "q18", "question": "Hút thuốc lá có gây tiểu đường không?", "gold": ["hut-thuoc-la"]}
+{"id": "q19", "question": "Cai thuốc lá có giúp phòng bệnh tiểu đường không?", "gold": ["hut-thuoc-la"]}
+{"id": "q20", "question": "Béo phì liên quan đến tiểu đường như thế nào?", "gold": ["khang-insulin-va-beo-phi"]}
+{"id": "q21", "question": "Kháng insulin có nguy hiểm không?", "gold": ["khang-insulin-va-beo-phi"]}
+{"id": "q22", "question": "Nguyên nhân gây cao huyết áp", "gold": ["nguyen-nhan-benh-cao-huyet-ap"]}
+{"id": "q23", "question": "Bệnh tim mạch có triệu chứng gì?", "gold": ["benh-tim-mach"]}
+{"id": "q24", "question": "Yếu tố nguy cơ của bệnh tim mạch", "gold": ["benh-tim-mach"]}
+{"id": "q25", "question": "Người tiểu đường nên ăn gì?", "gold": ["che-do-an-cho-nguoi-tieu-duong", "phong-ngua-benh-tieu-duong", "che-do-cho-nguoi-dai-thao-duong-type-2", "upload/2017/10/15"]}
+{"id": "q26", "question": "Người tiểu đường có được uống rượu bia không?", "gold": ["che-do-an-cho-nguoi-tieu-duong", "upload/2017/10/15"]}
+{"id": "q27", "question": "Chất xơ trong chế độ ăn của người tiểu đường", "gold": ["che-do-an-cho-nguoi-tieu-duong", "che-do-cho-nguoi-dai-thao-duong-type-2", "upload/2017/10/15"]}
+{"id": "q28", "question": "Làm thế nào để phòng ngừa bệnh tiểu đường?", "gold": ["phong-ngua-benh-tieu-duong", "yeu-to-nguy-co-dai-thao-duong", "chi-so-duong-huyet-tien-tieu-duong", "tieu-duong-tuyp-2", "benh-tieu-duong-289", "nao-la-tien-dai-thao-duong"]}
+{"id": "q29", "question": "Các nhóm thuốc hạ đường huyết", "gold": ["cac-nhom-thuoc-ha-duong-huyet", "phac-do-dieu-tri-tieu-duong-type-2", "upload/2017/10/15"]}
+{"id": "q30", "question": "Metformin có tác dụng phụ gì?", "gold": ["metformin", "phac-do-dieu-tri-tieu-duong-type-2", "upload/2017/10/15"]}
+{"id": "q31", "question": "Chống chỉ định của Metformin", "gold": ["metformin", "phac-do-dieu-tri-tieu-duong-type-2", "upload/2017/10/15"]}
+{"id": "q32", "question": "Gliclazide thuộc nhóm thuốc nào?", "gold": ["dorocron", "cac-nhom-thuoc-ha-duong-huyet", "phac-do-dieu-tri-tieu-duong-type-2", "upload/2017/10/15"]}
+{"id": "q33", "question": "Tác dụng phụ của Dorocron MR", "gold": ["dorocron"]}
+{"id": "q34", "question": "Forxiga (dapagliflozin) dùng để điều trị bệnh gì?", "gold": ["forxiga"]}
+{"id": "q35", "question": "Dapagliflozin có tác dụng phụ nào?", "gold": ["forxiga"]}
+{"id": "q36", "question": "Điều trị tiểu đường tuýp 2 bằng cách nào?", "gold": ["tieu-duong-tuyp-2", "cac-nhom-thuoc-ha-duong-huyet", "khang-insulin-va-beo-phi", "phac-do-dieu-tri-tieu-duong-type-2", "upload/2017/10/15", "upload/2024/3/31"]}
+{"id": "q37", "question": "Điều trị tiểu đường tuýp 1 bằng insulin", "gold": ["tieu-duong-tuyp-1"]}
+{"id": "q38", "question": "Khi nào người bệnh tiểu đường cần gặp bác sĩ?", "gold": ["benh-tieu-duong-289", "tieu-duong-tuyp-1", "tieu-duong-tuyp-2"]}
+{"id": "q39", "question": "Tuổi tác có làm tăng nguy cơ tiểu đường không?", "gold": ["yeu-to-nguy-co-dai-thao-duong", "tieu-duong-tuyp-2", "benh-tieu-duong-289", "upload/2017/10/15"]}
+{"id": "q40", "question": "Tiểu đường type 2 có chữa khỏi được không?", "gold": ["tieu-duong-tuyp-2"]}

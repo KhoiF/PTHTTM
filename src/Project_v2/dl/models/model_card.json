@@ -1,0 +1,309 @@
+{
+  "created_at": "2026-11-13T04:41:47",
+  "models": {
+    "full": {
+      "version": "diabetes_model_v2.1-full-xgboost",
+      "architecture": {
+        "name": "XGBoost",
+        "key": "xgboost",
+        "kind": "gradient boosting",
+        "params": {
+          "n_estimators": 650,
+          "max_depth": 3,
+          "learning_rate": 0.02816683437884192,
+          "subsample": 0.753315013535305,
+          "colsample_bytree": 0.712731262529428,
+          "min_child_weight": 10,
+          "pos_weight": "sqrt"
+        },
+        "n_params": 3862,
+        "framework": "xgboost"
+      },
+      "training": {
+        "method": "gradient boosting, scale_pos_weight bù mất cân bằng",
+        "seed": 4,
+        "tuning": "Optuna (TPE) trên PR-AUC tập val, chạy lại 5 seed",
+        "selection": {
+          "model": "xgboost",
+          "rule_choice": "xgboost",
+          "forced": false,
+          "top_model": "xgboost",
+          "tolerance": 0.0033740910987244068,
+          "tied": [
+            "xgboost"
+          ],
+          "val_pr_auc_mean": 0.8874039583670583,
+          "seed": 4
+        }
+      },
+      "dataset": {
+        "file": "diabetes_prediction_dataset.csv",
+        "rows_raw": 100000,
+        "duplicates": 3854,
+        "gender_other": 18,
+        "rows_clean": 96128,
+        "positive_rate": 0.08823651797603196,
+        "split": "phân tầng 70/15/15",
+        "random_state": 42
+      },
+      "features": {
+        "order": [
+          "gender",
+          "age",
+          "hypertension",
+          "heart_disease",
+          "smoking_history",
+          "bmi",
+          "HbA1c_level",
+          "blood_glucose_level"
+        ],
+        "numeric": [
+          "age",
+          "hypertension",
+          "heart_disease",
+          "bmi",
+          "HbA1c_level",
+          "blood_glucose_level"
+        ],
+        "categorical": {
+          "gender": [
+            "Female",
+            "Male"
+          ],
+          "smoking_history": [
+            "never",
+            "No Info",
+            "current",
+            "former",
+            "ever",
+            "not current"
+          ]
+        },
+        "encoded": [
+          "age",
+          "hypertension",
+          "heart_disease",
+          "bmi",
+          "HbA1c_level",
+          "blood_glucose_level",
+          "gender_Female",
+          "gender_Male",
+          "smoking_history_never",
+          "smoking_history_No Info",
+          "smoking_history_current",
+          "smoking_history_former",
+          "smoking_history_ever",
+          "smoking_history_not current"
+        ],
+        "units": {
+          "age": "năm",
+          "bmi": "kg/m²",
+          "HbA1c_level": "%",
+          "blood_glucose_level": "mg/dL",
+          "hypertension": "0/1",
+          "heart_disease": "0/1"
+        }
+      },
+      "preprocessing": [
+        "bỏ dòng trùng tuyệt đối",
+        "bỏ gender = Other (18 dòng)",
+        "StandardScaler cho cột số, OneHotEncoder cho cột danh mục, fit trên tập train (ColumnTransformer)"
+      ],
+      "output": {
+        "format": {
+          "prediction": "0/1",
+          "probability": "xác suất đã hiệu chỉnh trong [0.01, 0.99]",
+          "threshold": "ngưỡng tối đa F1 trên val",
+          "grey_zone": "bool",
+          "model_version": "str"
+        },
+        "calibration": "temperature",
+        "threshold": 0.4485613624279985
+      },
+      "metrics": {
+        "val": {
+          "ROC-AUC": 0.978078546513519,
+          "PR-AUC": 0.8906461732518697,
+          "F1": 0.802547770700637,
+          "Precision": 0.9524838012958964,
+          "Recall": 0.6933962264150944,
+          "Accuracy": 0.9699029126213592,
+          "Brier": 0.023325023205455316,
+          "TP": 882,
+          "FP": 44,
+          "FN": 390,
+          "TN": 13104
+        },
+        "test": {
+          "ROC-AUC": 0.9770595475218748,
+          "PR-AUC": 0.8825024350257149,
+          "F1": 0.8107865168539325,
+          "Precision": 0.9464847848898216,
+          "Recall": 0.7091194968553459,
+          "Accuracy": 0.9708044382801664,
+          "Brier": 0.02361092579351729,
+          "TP": 902,
+          "FP": 51,
+          "FN": 370,
+          "TN": 13097
+        }
+      },
+      "limitations": [
+        "Dataset công khai (Kaggle diabetes_prediction_dataset), không rõ nguồn gốc lâm sàng; nhãn không được kiểm chứng.",
+        "Cột blood_glucose_level không ghi đo lúc đói hay bất kỳ; không dùng để đối chiếu ngưỡng dung nạp glucose.",
+        "Trong dataset, nhóm HbA1c 6,5–7,0% chỉ khoảng 11,5% được gán nhãn mắc bệnh dù ngưỡng chẩn đoán là 6,5%: mô hình học theo nhãn của dataset, nên Rule-Based Agent đối chiếu riêng với ngưỡng trong tài liệu.",
+        "Accuracy trên tập test cao không có nghĩa là mô hình đã được kiểm chứng lâm sàng.",
+        "Kết quả là xác suất tham khảo cho học tập/nghiên cứu, không phải chẩn đoán."
+      ]
+    },
+    "screening": {
+      "version": "diabetes_model_v2.1-screening-xgboost",
+      "architecture": {
+        "name": "XGBoost",
+        "key": "xgboost",
+        "kind": "gradient boosting",
+        "params": {
+          "n_estimators": 400,
+          "max_depth": 3,
+          "learning_rate": 0.03354356274956123,
+          "subsample": 0.7013605707379069,
+          "colsample_bytree": 0.7699462282563811,
+          "min_child_weight": 1,
+          "pos_weight": "sqrt"
+        },
+        "n_params": 3078,
+        "framework": "xgboost"
+      },
+      "training": {
+        "method": "gradient boosting, scale_pos_weight bù mất cân bằng",
+        "seed": 4,
+        "tuning": "Optuna (TPE) trên PR-AUC tập val, chạy lại 5 seed",
+        "selection": {
+          "model": "xgboost",
+          "rule_choice": "xgboost",
+          "forced": false,
+          "top_model": "xgboost",
+          "tolerance": 0.0013432919406124256,
+          "tied": [
+            "xgboost"
+          ],
+          "val_pr_auc_mean": 0.3590910961580852,
+          "seed": 4
+        }
+      },
+      "dataset": {
+        "file": "diabetes_prediction_dataset.csv",
+        "rows_raw": 100000,
+        "duplicates": 3854,
+        "gender_other": 18,
+        "rows_clean": 96128,
+        "positive_rate": 0.08823651797603196,
+        "split": "phân tầng 70/15/15",
+        "random_state": 42
+      },
+      "features": {
+        "order": [
+          "gender",
+          "age",
+          "hypertension",
+          "heart_disease",
+          "smoking_history",
+          "bmi"
+        ],
+        "numeric": [
+          "age",
+          "hypertension",
+          "heart_disease",
+          "bmi"
+        ],
+        "categorical": {
+          "gender": [
+            "Female",
+            "Male"
+          ],
+          "smoking_history": [
+            "never",
+            "No Info",
+            "current",
+            "former",
+            "ever",
+            "not current"
+          ]
+        },
+        "encoded": [
+          "age",
+          "hypertension",
+          "heart_disease",
+          "bmi",
+          "gender_Female",
+          "gender_Male",
+          "smoking_history_never",
+          "smoking_history_No Info",
+          "smoking_history_current",
+          "smoking_history_former",
+          "smoking_history_ever",
+          "smoking_history_not current"
+        ],
+        "units": {
+          "age": "năm",
+          "bmi": "kg/m²",
+          "HbA1c_level": "%",
+          "blood_glucose_level": "mg/dL",
+          "hypertension": "0/1",
+          "heart_disease": "0/1"
+        }
+      },
+      "preprocessing": [
+        "bỏ dòng trùng tuyệt đối",
+        "bỏ gender = Other (18 dòng)",
+        "StandardScaler cho cột số, OneHotEncoder cho cột danh mục, fit trên tập train (ColumnTransformer)"
+      ],
+      "output": {
+        "format": {
+          "prediction": "0/1",
+          "probability": "xác suất đã hiệu chỉnh trong [0.01, 0.99]",
+          "threshold": "ngưỡng tối đa F1 trên val",
+          "grey_zone": "bool",
+          "model_version": "str"
+        },
+        "calibration": "temperature",
+        "threshold": 0.2344353462237093
+      },
+      "metrics": {
+        "val": {
+          "ROC-AUC": 0.8378663600939856,
+          "PR-AUC": 0.36060573976861504,
+          "F1": 0.40895218718209564,
+          "Precision": 0.3595706618962433,
+          "Recall": 0.4740566037735849,
+          "Accuracy": 0.879126213592233,
+          "Brier": 0.06693728144707886,
+          "TP": 603,
+          "FP": 1074,
+          "FN": 669,
+          "TN": 12074
+        },
+        "test": {
+          "ROC-AUC": 0.8270754764815846,
+          "PR-AUC": 0.30835118324581706,
+          "F1": 0.36594576038448334,
+          "Precision": 0.32480195003046924,
+          "Recall": 0.4190251572327044,
+          "Accuracy": 0.8719140083217753,
+          "Brier": 0.06934215998029354,
+          "TP": 533,
+          "FP": 1108,
+          "FN": 739,
+          "TN": 12040
+        }
+      },
+      "limitations": [
+        "Dataset công khai (Kaggle diabetes_prediction_dataset), không rõ nguồn gốc lâm sàng; nhãn không được kiểm chứng.",
+        "Cột blood_glucose_level không ghi đo lúc đói hay bất kỳ; không dùng để đối chiếu ngưỡng dung nạp glucose.",
+        "Trong dataset, nhóm HbA1c 6,5–7,0% chỉ khoảng 11,5% được gán nhãn mắc bệnh dù ngưỡng chẩn đoán là 6,5%: mô hình học theo nhãn của dataset, nên Rule-Based Agent đối chiếu riêng với ngưỡng trong tài liệu.",
+        "Accuracy trên tập test cao không có nghĩa là mô hình đã được kiểm chứng lâm sàng.",
+        "Kết quả là xác suất tham khảo cho học tập/nghiên cứu, không phải chẩn đoán."
+      ]
+    }
+  }
+}

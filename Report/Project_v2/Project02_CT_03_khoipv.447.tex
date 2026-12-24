@@ -1,0 +1,1467 @@
+\documentclass[12pt,a4paper]{report}
+
+% =========================================================================
+% DINH DANG CHUNG - THEO MAU BAO CAO PROJECT V1
+% =========================================================================
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}[Scale=0.92]
+\usepackage[top=2.5cm,bottom=2.5cm,left=3cm,right=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array,multirow}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes.geometric,arrows.meta,positioning,fit,backgrounds}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage[newfloat]{minted}
+
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\contentsname}{Mục Lục}
+\renewcommand{\listfigurename}{Danh Mục Hình}
+\renewcommand{\listtablename}{Danh Mục Bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\bibname}{Tài Liệu Tham Khảo}
+\SetupFloatingEnvironment{listing}{name=Mã nguồn,listname=Danh Mục Mã Nguồn}
+
+\graphicspath{{images/figures/}{images/ui/}}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!80!black,
+    citecolor=green!60!black,
+    urlcolor=blue!70!black,
+    pdftitle={Bao Cao Project v2 - He Da Agent Lai Ho Tro Quyet Dinh Benh Tieu Duong},
+    pdfauthor={khoipv.447}
+}
+
+\definecolor{reportblue}{RGB}{0,45,145}
+\definecolor{backcolour}{rgb}{0.96,0.97,0.98}
+\setminted{fontsize=\footnotesize, linenos, breaklines, breakanywhere, frame=single, framesep=2mm,
+           rulecolor=black!20, bgcolor=backcolour, style=friendly, numbersep=6pt}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{reportblue}}
+  {\filleft\Large\bfseries\chaptertitlename\ \thechapter}
+  {1ex}
+  {\titlerule\vspace{1ex}\filright\LARGE}
+  [\vspace{1ex}\titlerule]
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{blue!70!black}}
+  {\thesection}{1em}{}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{black!85}}
+  {\thesubsection}{1em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\small\itshape Project: Hệ đa agent hỗ trợ quyết định bệnh tiểu đường}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\setlength{\headheight}{14pt}
+
+\newcommand{\codeinline}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{3em}   % cho phép giãn dòng khi có tên file/biến dài
+% Ảnh giao diện: có file trong images/ui/ thì chèn, chưa có thì hiện khung nhắc tên file cần chụp
+\newcommand{\uiimage}[2]{%
+  \IfFileExists{images/ui/#1.png}{\includegraphics[#2]{#1.png}}{%
+    \fbox{\parbox[c][4.5cm][c]{0.85\textwidth}{\centering\itshape
+      Chưa có ảnh: chụp màn hình và lưu thành\\ \texttt{\detokenize{Report/Project_v2/images/ui/#1.png}}}}}}
+
+\begin{document}
+
+% =========================================================================
+% TRANG BIA
+% =========================================================================
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=1.1pt]
+      ($(current page.north west)+(1.45cm,-1.35cm)$)
+      rectangle
+      ($(current page.south east)+(-1.45cm,1.35cm)$);
+    \draw[line width=0.35pt]
+      ($(current page.north west)+(1.60cm,-1.50cm)$)
+      rectangle
+      ($(current page.south east)+(-1.60cm,1.50cm)$);
+\end{tikzpicture}
+\begin{center}
+    \textbf{\fontsize{16}{20}\selectfont
+    HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG}\\[0.15cm]
+    \textbf{\fontsize{15}{19}\selectfont KHOA CÔNG NGHỆ THÔNG TIN 1}\\[0.25cm]
+    \rule{4cm}{0.4pt}
+
+    \vspace{0.75cm}
+    \begin{tikzpicture}
+        \node[text=red!80!black,font=\bfseries\fontsize{30}{34}\selectfont,inner sep=1pt] (ptit) {PTIT};
+        \node[star,star points=5,star point ratio=2.2,fill=yellow!85!orange,
+              draw=yellow!60!black,minimum size=0.72cm,inner sep=0pt]
+              at ($(ptit.north)+(0.18cm,-0.06cm)$) {};
+        \draw[red!80!black,line width=1.1pt]
+            ($(ptit.south west)+(-0.10cm,-0.18cm)$) --
+            ($(ptit.south east)+(0.10cm,-0.18cm)$);
+        \draw[red!80!black,line width=0.45pt]
+            ($(ptit.south west)+(-0.10cm,-0.25cm)$) --
+            ($(ptit.south east)+(0.10cm,-0.25cm)$);
+    \end{tikzpicture}
+
+    \vspace{0.55cm}
+    \textbf{\fontsize{17}{21}\selectfont BÁO CÁO MÔN HỌC}\\[0.25cm]
+    \textbf{\fontsize{17}{21}\selectfont PHÁT TRIỂN CÁC HỆ THỐNG THÔNG MINH}\\[0.40cm]
+    \textbf{\fontsize{17}{21}\selectfont ĐỒ ÁN CUỐI KỲ (PROJECT V2)}\\[0.22cm]
+    \textbf{\fontsize{15}{19}\selectfont HỆ ĐA AGENT LAI HỖ TRỢ QUYẾT ĐỊNH BỆNH TIỂU ĐƯỜNG}\\[0.12cm]
+    \textbf{\fontsize{13}{17}\selectfont MÔ HÌNH DỰ ĐOÁN, KNOWLEDGE GRAPH/RAG VÀ LUẬT TƯỜNG MINH}
+
+    \vspace{0.9cm}
+    \begin{tabular}{>{\bfseries}p{3.8cm}p{6.2cm}}
+        Họ tên: & Phan Văn Khôi \\
+        Mã sinh viên: & B23DCCN447 \\
+        Lớp: & D23CTPM01-B \\
+        Giảng viên: & PGS. TS. Trần Đình Quế \\
+    \end{tabular}
+
+    \vfill
+    \textbf{\fontsize{14}{18}\selectfont Hà Nội -- 2026}
+\end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+\listoflistings
+\clearpage
+\pagenumbering{arabic}
+
+\chapter*{Thông Tin Project}
+\addcontentsline{toc}{chapter}{Thông Tin Project}
+\noindent\textbf{GitHub project:} \url{https://github.com/KhoiF/PTHTTM}\\
+\textbf{Thư mục mã nguồn:} \codeinline{src/Project_v2}\\
+\textbf{Tài liệu yêu cầu:} \codeinline{project_architecture_multiagent_diabet_v1.pdf}
+(\emph{Hybrid Multiagent System Architecture for Diabetes Decision Support}, PTIT, 11/2026)
+
+\medskip
+\noindent Project v2 hiện thực tài liệu kiến trúc nói trên: một \textbf{hệ đa agent lai} hỗ trợ
+quyết định về bệnh tiểu đường, kết hợp nhiều hướng trí tuệ nhân tạo trong cùng một hệ thống:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Mô hình dự đoán:} bốn mô hình XGBoost, Gaussian Naive Bayes, Decision Tree và MLP đa tầng
+          viết bằng NumPy thuần, huấn luyện trên tệp \codeinline{diabetes_prediction_dataset.csv};
+    \item \textbf{Knowledge Graph và RAG:} đồ thị tri thức trên Neo4j dựng từ 20 trang của Nhà thuốc Long Châu,
+          12 bài của Vinmec và 2 văn bản hướng dẫn của Bộ Y tế,
+          khởi tạo từ tệp \codeinline{DB_diabet.cypher}, truy xuất lai đồ thị + vector + từ khóa;
+    \item \textbf{Luật tường minh:} 15 luật có thể kiểm toán, ngưỡng lấy từ Knowledge Graph;
+    \item \textbf{Báo cáo ngắn:} kết luận theo ngưỡng xét nghiệm và thuốc thường dùng lấy từ KG (Treatment Info
+          Agent, mở rộng); \codeinline{qwen3.5:9b} chạy cục bộ qua Ollama chỉ để trả lời câu hỏi, có bước tự kiểm bằng code;
+    \item \textbf{Điều phối đa agent:} Coordinator Agent dựng bằng LangGraph, điều phối bảy agent chuyên biệt (sáu agent
+          của tài liệu và Treatment Info Agent);
+    \item \textbf{Học tăng cường (mở rộng):} RL Agent học bằng Q-learning trong môi trường mô phỏng.
+\end{itemize}
+Mọi số liệu trong báo cáo lấy từ lần đánh giá ngày 27/11/2026 và từ output đã lưu của các notebook:
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+    \item \codeinline{dl/eda.ipynb}, \codeinline{dl/train_dl.ipynb}: dữ liệu và mô hình dự đoán;
+    \item \codeinline{kb/build_kg.ipynb}: Knowledge Graph và graph database;
+    \item \codeinline{agents/demo_agents.ipynb}: từng agent và toàn hệ;
+    \item \codeinline{eval/evaluation.ipynb}, \codeinline{rl/rl_simulation.ipynb}: đánh giá và RL.
+\end{itemize}
+Hệ thống là nguyên mẫu phục vụ học tập và nghiên cứu, \textbf{không} phải công cụ chẩn đoán.
+
+% =========================================================================
+% CHUONG 1
+% =========================================================================
+\chapter{Giới Thiệu Bài Toán}
+
+\section{Bối cảnh}
+Ở đồ án trước (Project v1), sinh viên đã có ba thành phần riêng lẻ: một mô hình dự đoán bệnh tiểu
+đường, một Knowledge Graph kèm hệ RAG trên Neo4j, và một cơ sở dữ liệu đồ thị. Tài liệu kiến trúc
+của giảng viên đặt ra bước tiếp theo: \emph{tích hợp các thành phần này thành một hệ đa agent lai},
+trong đó mỗi agent đảm nhận một trách nhiệm rõ ràng, trao đổi với nhau bằng message có cấu trúc,
+và một Coordinator điều phối toàn bộ luồng xử lý.
+
+Bài toán có hai phần bản chất khác nhau. Phần thứ nhất là \emph{ước lượng nguy cơ} từ hồ sơ sức
+khỏe: một bài toán phân loại trên dữ liệu bảng. Phần thứ hai là \emph{giải thích và đối chiếu}
+kết quả với tri thức y khoa có nguồn rõ ràng. Một mô hình đơn lẻ chỉ trả về xác suất; một chatbot
+LLM đơn lẻ dễ bịa số liệu. Hệ đa agent lai cho phép mỗi phần được giải bằng công cụ phù hợp nhất,
+rồi kết quả được tổng hợp lại mà vẫn giữ tách biệt nguồn gốc của từng phần.
+
+\section{Mục tiêu}
+Theo mục 1.2 của tài liệu kiến trúc, đồ án đặt ra tám mục tiêu:
+\begin{enumerate}[leftmargin=*]
+    \item thiết kế kiến trúc đa agent dạng module;
+    \item dùng mô hình dự đoán đã huấn luyện (ở v2: huấn luyện lại bốn mô hình và chọn mô hình tốt nhất);
+    \item dùng lại Knowledge Graph trên Neo4j, khởi tạo từ \codeinline{DB_diabet.cypher};
+    \item định nghĩa rõ trách nhiệm và giao diện vào/ra của từng agent;
+    \item hiện thực cơ chế giao tiếp và điều phối giữa các agent;
+    \item sinh báo cáo hỗ trợ quyết định có cấu trúc;
+    \item đánh giá từng agent và toàn hệ;
+    \item tạo nền cho các nghiên cứu tiếp theo về hệ đa agent thông minh.
+\end{enumerate}
+Ngoài ra hệ phải tuân thủ các ràng buộc an toàn ở mục 10 của tài liệu: không trình bày kết quả như
+chẩn đoán đã xác nhận, không kê thuốc hay liều, RL chỉ chạy trong mô phỏng, nội dung KG truy được về
+nguồn, và kết quả mâu thuẫn hoặc không chắc chắn phải được gắn cờ để người có chuyên môn xem lại.
+
+\section{So sánh với Project v1}
+Bảng~\ref{tab:v1v2} cho thấy những gì v2 kế thừa và những gì được xây mới theo tài liệu kiến trúc.
+
+\begin{table}[H]
+\centering
+\caption{Những thay đổi chính từ Project v1 sang v2}
+\label{tab:v1v2}
+\begin{tabularx}{\textwidth}{p{3.4cm}XX}
+\toprule
+\textbf{Thành phần} & \textbf{Project v1} & \textbf{Project v2} \\
+\midrule
+Mô hình dự đoán & LR, Random Forest, XGBoost, MLP PyTorch & XGBoost, Gaussian NB, Decision Tree, MLP NumPy; Optuna + 5 seed \\
+Kiểm tra hồ sơ & Intake dùng LLM đọc tin nhắn & Patient Data Agent tất định, không dùng LLM \\
+Luật tường minh & Nằm rải rác trong Critic & Rule-Based Agent riêng, 15 luật trong \codeinline{rules.yaml} \\
+Truy xuất tri thức & GraphRAG & Truy xuất lai 6 bước: đồ thị + vector + BM25, xếp hạng RRF \\
+Điều phối & Supervisor + đồ thị LangGraph & Coordinator theo thuật toán 12 bước của tài liệu + nhánh điều kiện \\
+Giải thích & Advisor + Critic & Explanation Agent: LLM + tự kiểm bằng code + template dự phòng \\
+Giám sát & Chỉ có vết chạy & Monitoring Agent ghi audit trace và tổng hợp metric \\
+Giao tiếp & Từ điển trạng thái & Message có cấu trúc \codeinline{AgentMessage} \\
+Tầng API & Không có & FastAPI (\codeinline{/api/assess}, \codeinline{/api/ask}, ...) \\
+Graph DB & Có lệnh xuất & Khởi tạo và tự kiểm tra từ \codeinline{DB_diabet.cypher} \\
+Học tăng cường & Không có & RL Agent (Q-learning, chỉ mô phỏng) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Môi trường và công nghệ}
+\begin{table}[H]
+\centering
+\caption{Công nghệ sử dụng}
+\label{tab:stack}
+\begin{tabularx}{\textwidth}{p{4cm}X}
+\toprule
+\textbf{Thành phần} & \textbf{Lựa chọn} \\
+\midrule
+Phần cứng & MacBook Pro M5, 16 GB RAM; Conda env \codeinline{ISD}, Python 3.12 \\
+Mô hình dự đoán & scikit-learn 1.7, XGBoost 3.4, NumPy (MLP viết tay), Optuna 5.0, SHAP 0.54 \\
+LLM & \codeinline{qwen3.5:9b} (tool calling) và \codeinline{bge-m3} (embedding 1024 chiều) qua Ollama \\
+Đồ thị tri thức & Neo4j 2026.07 Community, chỉ mục fulltext và vector; BM25 (\codeinline{rank_bm25}) \\
+Điều phối agent & LangGraph 1.2 (\codeinline{StateGraph}, cạnh điều kiện), Pydantic 2 cho message \\
+API và giao diện & FastAPI 0.142, Uvicorn; Gradio 6.29 gắn vào cùng ứng dụng; pyvis cho đồ thị con \\
+Kiểm thử & pytest, 85 test (một phần dùng KG giả lập để có kết quả xác định) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+% CHUONG 2
+% =========================================================================
+\chapter{Cơ Sở Lý Thuyết}
+
+\section{Agent và hệ đa agent}
+Một \emph{agent} là thực thể nhận đầu vào từ môi trường, xử lý theo mục tiêu của nó và trả về hành
+động hoặc kết quả. Một \emph{hệ đa agent} (MAS) chia bài toán cho nhiều agent chuyên trách và có cơ
+chế phối hợp giữa chúng. Tài liệu kiến trúc mô tả hệ bằng bộ năm
+\begin{equation}
+  \mathcal{M} = (\mathcal{A}, \mathcal{S}, \mathcal{O}, \mathcal{C}, \mathcal{F}),
+\end{equation}
+trong đó $\mathcal{A}=\{A_1,\dots,A_n\}$ là tập agent, $\mathcal{S}$ là không gian trạng thái của hệ,
+$\mathcal{O}$ là tập quan sát của các agent, $\mathcal{C}$ là cơ chế giao tiếp và $\mathcal{F}$ là
+hàm điều phối, tổng hợp. Mỗi agent được xem như một hàm $A_i : \mathcal{X}_i \rightarrow \mathcal{Y}_i$;
+ví dụ agent dự đoán là $A_{DL} : \mathcal{X}_{\text{patient}} \rightarrow \mathcal{Y}_{\text{prediction}}$
+và agent tri thức là $A_{KG} : \mathcal{Q} \rightarrow \mathcal{E}$ (câu hỏi $\rightarrow$ bằng chứng).
+Coordinator tổng hợp kết quả bằng
+\begin{equation}
+  \mathcal{F}(y_{DL}, y_{rule}, y_{KG}, y_{monitor}) = y_{system},
+\end{equation}
+với yêu cầu \emph{giữ tách biệt} dự đoán của mô hình, kết quả luật và bằng chứng truy xuất.
+
+Việc tách vai trò chỉ thật sự tạo nên hệ đa agent khi luồng điều khiển được quyết định lúc chạy:
+agent nào chạy tiếp phụ thuộc vào kết quả của agent trước, và có thể quay lại một agent đã chạy.
+LangGraph \cite{langgraph} biểu diễn điều này bằng đồ thị trạng thái: mỗi nút là một bước cập nhật
+trạng thái chung, mỗi cạnh điều kiện là một hàm chọn nút tiếp theo dựa trên trạng thái hiện tại.
+
+\section{Mô hình dự đoán trên dữ liệu bảng}
+\subsection{XGBoost}
+XGBoost \cite{xgboost} học một tổng các cây quyết định $\hat{y}_i = \sum_{k=1}^{K} f_k(x_i)$, mỗi cây mới
+được thêm vào để giảm hàm mất mát có điều chuẩn
+$\mathcal{L} = \sum_i \ell(y_i,\hat{y}_i) + \sum_k \Omega(f_k)$. Mô hình mạnh trên dữ liệu bảng và có tham số
+\codeinline{scale_pos_weight} để tăng trọng số lớp dương khi dữ liệu mất cân bằng.
+
+\subsection{Gaussian Naive Bayes}
+Naive Bayes áp dụng định lý Bayes với giả định các đặc trưng độc lập có điều kiện theo lớp:
+\begin{equation}
+  P(y \mid x) \propto P(y)\prod_{j} \mathcal{N}(x_j;\ \mu_{jy}, \sigma_{jy}^2).
+\end{equation}
+Mô hình rất nhanh nhưng giả định độc lập và phân phối chuẩn thường không đúng với dữ liệu thực.
+
+\subsection{Decision Tree}
+Cây quyết định chia không gian đặc trưng bằng các câu hỏi dạng ``$x_j \le t$?'', chọn phép chia làm
+giảm độ hỗn tạp (Gini hoặc entropy) nhiều nhất. Cây dễ giải thích; độ sâu và số mẫu tối thiểu ở lá
+quyết định mức khớp quá.
+
+\subsection{Mạng nơ-ron đa tầng (MLP)}
+MLP gồm các lớp ẩn $a^{(l)} = \mathrm{ReLU}\big(a^{(l-1)}W^{(l)} + b^{(l)}\big)$ và lớp ra
+$\hat{y} = \sigma\big(a^{(L-1)}W^{(L)} + b^{(L)}\big)$. Hàm mất mát là binary cross-entropy có trọng số lớp
+\begin{equation}
+  \mathcal{L} = -\frac{1}{n}\sum_{i} w_{y_i}\big[y_i\log\hat{y}_i + (1-y_i)\log(1-\hat{y}_i)\big]
+              + \frac{\lambda}{2n}\sum_l \lVert W^{(l)}\rVert^2,
+  \qquad w_c = \frac{N}{2N_c}.
+\end{equation}
+Lan truyền ngược: ở lớp ra $\delta^{(L)} = w\,(\hat{y}-y)/n$; ở lớp ẩn
+$\delta^{(l)} = \big(\delta^{(l+1)}W^{(l+1)\top}\big) \odot \mathbb{1}[z^{(l)}>0]$; gradient
+$\nabla W^{(l)} = a^{(l-1)\top}\delta^{(l)} + \frac{\lambda}{n}W^{(l)}$. Trọng số được cập nhật bằng
+mini-batch gradient descent $W \leftarrow W - \eta\nabla W$.
+
+\section{Đánh giá trên dữ liệu mất cân bằng và hiệu chỉnh xác suất}
+Tập dữ liệu chỉ có 8,8\% mẫu dương tính, nên accuracy không có ý nghĩa: đoán ``không mắc'' cho mọi
+người đã đạt 91,2\%. Đồ án dùng \textbf{PR-AUC} (diện tích dưới đường Precision--Recall) làm chỉ số chọn
+mô hình, kèm F1, Precision, Recall và \textbf{Brier score} $\frac{1}{N}\sum_i (p_i-y_i)^2$ đo độ chính
+xác của xác suất. Vì agent đọc xác suất cho người dùng, xác suất cần được \emph{hiệu chỉnh}: hoặc
+\emph{temperature scaling} $p = \sigma(\mathrm{logit}(\hat p)/T + b)$, hoặc hồi quy isotonic. Giải thích
+từng dự đoán dùng SHAP \cite{shap}: đóng góp $\phi_j$ của từng đặc trưng thỏa
+$f(x) = \phi_0 + \sum_{j}\phi_j$.
+
+\section{Knowledge Graph và RAG}
+Knowledge Graph biểu diễn tri thức thành đồ thị có hướng $G=(V,E)$, mỗi cạnh là một bộ ba
+(chủ thể, quan hệ, đối tượng), ví dụ
+\begin{equation}
+  (\text{Đái tháo đường},\ \texttt{DIAGNOSED\_BY},\ \text{HbA1c})
+  \quad\text{với thuộc tính}\quad \{\texttt{op}: \geq,\ \texttt{value}: 6{,}5,\ \texttt{unit}: \%\}.
+\end{equation}
+Neo4j lưu theo mô hình \emph{property graph}: node có nhãn và thuộc tính, quan hệ có kiểu, hướng và
+thuộc tính; truy vấn bằng ngôn ngữ Cypher. RAG (Retrieval-Augmented Generation) \cite{lewis_rag} đưa
+tài liệu truy xuất được vào ngữ cảnh của mô hình sinh để câu trả lời bám nguồn; GraphRAG
+\cite{edge_graphrag} dùng thêm cấu trúc đồ thị trong bước truy xuất. Embedding \codeinline{bge-m3}
+\cite{bge_m3} hỗ trợ đa ngôn ngữ, phù hợp văn bản tiếng Việt. Để gộp nhiều danh sách kết quả, đồ án
+dùng Reciprocal Rank Fusion: $\mathrm{RRF}(d) = \sum_{r} \frac{w_r}{k + \mathrm{rank}_r(d)}$ với $k=60$.
+
+\section{Học tăng cường}
+Học tăng cường mô tả bài toán bằng quá trình quyết định Markov
+$\mathcal{M}_{RL} = (S, A, P, R, \gamma)$: tập trạng thái, tập hành động, xác suất chuyển $P(s'|s,a)$,
+hàm thưởng $R(s,a,s')$ và hệ số chiết khấu $\gamma$. Agent tìm chính sách
+$\pi^* = \arg\max_{\pi}\mathbb{E}_{\pi}\big[\sum_{t=0}^{T}\gamma^t r_t\big]$. Q-learning cập nhật
+\begin{equation}
+  Q(s,a) \leftarrow Q(s,a) + \alpha\big[r + \gamma\max_{a'}Q(s',a') - Q(s,a)\big].
+\end{equation}
+
+% =========================================================================
+% CHUONG 3
+% =========================================================================
+\chapter{Kiến Trúc Hệ Thống}
+
+\section{Kiến trúc sáu tầng}
+Hệ được tổ chức đúng sáu tầng của tài liệu kiến trúc (Hình~\ref{fig:layers}, Bảng~\ref{tab:layers}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    layer/.style={draw, rounded corners=3pt, minimum height=0.95cm, align=left, font=\small,
+                  fill=#1!8, draw=#1!55!black, inner xsep=6pt}]
+  \newcommand{\lay}[3]{\parbox[c]{4.6cm}{\textbf{#1}}\parbox[c]{8.6cm}{#2}}
+  \node[layer=red] (l1) {\lay{1. User Interaction}{Gradio (\codeinline{/ui}): form hồ sơ, câu hỏi, báo cáo, 7 tab}{}};
+  \node[layer=orange, below=0.18cm of l1] (l2) {\lay{2. API \& Data Processing}{FastAPI (\codeinline{/api/...}) + Patient Data Agent}{}};
+  \node[layer=violet, below=0.18cm of l2] (l3) {\lay{3. Multiagent Coordination}{Coordinator Agent (LangGraph), hàm tổng hợp $\mathcal{F}$}{}};
+  \node[layer=blue, below=0.18cm of l3] (l4) {\lay{4. Intelligent Agent}{DL Prediction, Rule-Based, KG/RAG, Treatment Info, Explanation, Monitoring, RL}{}};
+  \node[layer=teal, below=0.18cm of l4] (l5) {\lay{5. Knowledge \& Model}{Mô hình phục vụ, Neo4j (nhãn DKG2), truy xuất lai, môi trường RL}{}};
+  \node[layer=gray, below=0.18cm of l5] (l6) {\lay{6. Evaluation \& Audit}{\codeinline{runs/trace.jsonl}, \codeinline{tests/}, \codeinline{eval/}}{}};
+\end{tikzpicture}
+\caption{Sáu tầng của hệ thống theo tài liệu kiến trúc}
+\label{fig:layers}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Các tầng và vị trí trong mã nguồn}
+\label{tab:layers}
+\small
+\begin{tabularx}{\textwidth}{p{3.6cm}Xp{5.2cm}}
+\toprule
+\textbf{Tầng} & \textbf{Vai trò} & \textbf{Mã nguồn} \\
+\midrule
+User Interaction & Giao diện cho bệnh nhân, bác sĩ, sinh viên & \codeinline{app/app.py} \\
+API \& Data Processing & Nhận yêu cầu, kiểm tra và chuẩn hóa hồ sơ & \codeinline{api/main.py},\newline \codeinline{agents/data_agent.py} \\
+Multiagent Coordination & Gọi agent, giao việc, tổng hợp kết quả & \codeinline{agents/coordinator.py} \\
+Intelligent Agent & Các agent chuyên biệt & \codeinline{agents/} \\
+Knowledge \& Model & Mô hình, KG, truy xuất, môi trường mô phỏng & \codeinline{dl/}, \codeinline{kb/}, \codeinline{retrieval/},\newline \codeinline{rl/} \\
+Evaluation \& Audit & Vết thực thi, phiên bản, metric & \codeinline{agents/monitoring_agent.py},\newline \codeinline{eval/}, \codeinline{tests/} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Các agent và hợp đồng vào/ra}
+Bảng~\ref{tab:agents} liệt kê tám agent theo Bảng 1 và Bảng 2 của tài liệu, cộng thêm Treatment Info Agent
+(mở rộng, Mục~\ref{sec:treatment}). Mỗi agent có
+\codeinline{input_contract} và \codeinline{output_contract} khai báo trong code và xem được qua
+\codeinline{GET /api/agents}.
+
+\begin{table}[H]
+\centering
+\caption{Các agent: hướng AI, đầu vào và đầu ra}
+\label{tab:agents}
+\begin{tabularx}{\textwidth}{p{2.6cm}p{2.6cm}p{3.5cm}X}
+\toprule
+\textbf{Agent} & \textbf{Hướng AI} & \textbf{Đầu vào} & \textbf{Đầu ra} \\
+\midrule
+Patient Data & Xử lý tất định & Đặc trưng thô của bệnh nhân & Đặc trưng đã chuẩn hóa, bộ full/screening, lỗi/cảnh báo \\
+DL Prediction & Mô hình dự đoán & Đặc trưng đã kiểm tra & Dự đoán, xác suất, ngưỡng, vùng xám, SHAP, what-if, phiên bản mô hình \\
+Rule-Based & Suy luận ký hiệu & Đặc trưng + dự đoán & Cờ cảnh báo có nguồn, cần xem lại?, mâu thuẫn? \\
+KG/RAG & KG + RAG & Câu hỏi hoặc hồ sơ & Bằng chứng xếp hạng có URL, đối chiếu chỉ số--ngưỡng \\
+Coordinator & Điều phối đa agent & Yêu cầu người dùng & Kết quả tổng hợp $y_{system}$ \\
+Treatment Info (mở rộng) & Tất định + truy vấn KG & Cờ luật + dự đoán & Kết luận theo ngưỡng xét nghiệm, thuốc và biện pháp thường dùng có nguồn, không liều \\
+Explanation & Code + LLM (khi có câu hỏi) & Kết quả các agent & Báo cáo ngắn bằng lời thường (kết luận, biện pháp và thuốc, chi tiết kỹ thuật, trả lời) + kết quả tự kiểm \\
+Monitoring & Giám sát, audit & Metadata thực thi & Bản ghi audit, metric \\
+RL (tùy chọn) & Học tăng cường & Trạng thái mô phỏng & Hành động mô phỏng \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Sáu nguyên tắc thiết kế của tài liệu (mục 3.2) được hiện thực như sau: \emph{một trách nhiệm} cho
+mỗi agent; \emph{module hóa}: mỗi agent test được độc lập; \emph{giao diện tường minh}: hợp đồng vào/ra
+và message Pydantic; \emph{truy vết được}: kết quả quan trọng mang bằng chứng hoặc nguồn;
+\emph{báo lỗi rõ ràng}: lỗi nằm trong \codeinline{status="error"} thay vì bị giấu; \emph{mở rộng được}:
+Coordinator nhận tham số để thay chế độ truy xuất hay bỏ một agent khi đánh giá.
+
+\section{Message giữa các agent}
+Mọi agent trao đổi một message có cấu trúc $m_i = (id, agent, status, payload, evidence, version)$
+theo mục 6.1 của tài liệu (Mã nguồn~\ref{lst:message}). Lớp cơ sở \codeinline{BaseAgent} bọc phương thức
+\codeinline{process()} của từng agent để đo thời gian, cắt khi quá hạn và đổi mọi lỗi thành message
+có \codeinline{status="error"} (Mã nguồn~\ref{lst:base}). Nhờ vậy một agent lỗi không làm sập cả hệ.
+
+\begin{listing}[H]
+\begin{minted}{python}
+class Evidence(BaseModel):
+    n: int | None              # số thứ tự để trích dẫn [n]
+    text: str                  # mệnh đề ngắn
+    quote: str                 # câu trích nguyên văn từ nguồn
+    url: str | None
+    title: str | None
+    kind: str                  # graph | chunk | threshold | rule | model
+    node_ids: list[str]
+    triple: list[str] | None   # (đầu, quan hệ, đuôi) nếu lấy từ đồ thị
+    score: float
+
+class AgentMessage(BaseModel):
+    request_id: str
+    agent: str
+    status: Literal["ok", "error", "skipped", "needs_review"]
+    payload: dict[str, Any]
+    evidence: list[Evidence]
+    version: str
+    latency_ms: float
+    error: str | None
+\end{minted}
+\caption{Hợp đồng message (\texttt{agents/messages.py})}
+\label{lst:message}
+\end{listing}
+
+\begin{listing}[H]
+\begin{minted}{python}
+def run(self, request_id: str, **inputs) -> AgentMessage:
+    start = time.perf_counter()
+    if "request_id" in inspect.signature(self.process).parameters:
+        inputs["request_id"] = request_id
+    try:
+        status, payload, evidence = _POOL.submit(self.process, **inputs).result(timeout=self.timeout_s)
+        error = payload.pop("_error", None)
+        version = payload.pop("_version", None)
+    except FutureTimeout:
+        status, payload, evidence, error, version = "error", {}, [], f"quá thời gian {self.timeout_s:.0f}s", None
+    except Exception as exc:                  # lỗi được trả ra, không làm sập cả hệ
+        status, payload, evidence, error, version = "error", {}, [], f"{type(exc).__name__}: {exc}", None
+    return AgentMessage(request_id=request_id, agent=self.name, status=status, payload=payload,
+                        evidence=evidence, version=version or self.current_version(), error=error,
+                        latency_ms=round((time.perf_counter() - start) * 1000, 1))
+\end{minted}
+\caption{Lớp cơ sở của mọi agent (\texttt{agents/base.py})}
+\label{lst:base}
+\end{listing}
+
+Ví dụ message của DL Prediction Agent cho một hồ sơ (cùng dạng ví dụ ở mục 6.2 của tài liệu):
+\begin{minted}[linenos=false]{json}
+{ "request_id": "demo_001", "agent": "DLPredictionAgent", "status": "ok",
+  "payload": {"prediction": 0, "probability": 0.1772, "threshold": 0.4486, "grey_zone": false},
+  "evidence": ["Mô hình XGBoost (full) ước tính xác suất 17,7%, ngưỡng 44,9%"],
+  "model_version": "diabetes_model_v2.1-full-xgboost" }
+\end{minted}
+
+\section{Luồng xử lý của Coordinator}
+Coordinator hiện thực đúng thuật toán 12 bước ở mục 5.3 của tài liệu: nhận yêu cầu $\rightarrow$ sinh
+mã yêu cầu $\rightarrow$ gọi Data Agent $\rightarrow$ kiểm tra $\rightarrow$ không hợp lệ thì trả lỗi
+$\rightarrow$ gọi DL Agent $\rightarrow$ Rule Agent $\rightarrow$ KG/RAG Agent $\rightarrow$ gom kết quả
+($+$ Treatment Info Agent khi có hồ sơ) $\rightarrow$ Explanation Agent $\rightarrow$ ghi vết $\rightarrow$ trả kết quả có cấu trúc. Trên nền
+đó, Coordinator ra các quyết định theo output của agent (Hình~\ref{fig:flow}):
+\begin{itemize}[leftmargin=*]
+    \item yêu cầu chỉ có câu hỏi $\rightarrow$ bỏ qua Data, DL, Rule, đi thẳng tới KG/RAG;
+    \item Data Agent báo lỗi $\rightarrow$ dừng, trả lỗi kiểm tra (vẫn ghi vết);
+    \item DL Agent lỗi $\rightarrow$ chạy tiếp ở \emph{chế độ suy giảm}: báo cáo vẫn có luật và bằng chứng;
+    \item Rule Agent phát hiện \textbf{mâu thuẫn} (luật R10) $\rightarrow$ \textbf{quay lại} KG/RAG Agent để tra
+          thêm ngưỡng chẩn đoán, báo cáo gắn trạng thái ``cần xem lại'';
+    \item có hồ sơ $\rightarrow$ Treatment Info Agent đưa ra kết luận và thuốc thường dùng; chỉ có câu hỏi thì bỏ qua;
+    \item KG/RAG Agent tự lặp khi chưa đủ bằng chứng; Explanation Agent tự viết lại câu trả lời khi không qua tự kiểm.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.42cm and 0.9cm,
+    box/.style={draw, rounded corners=3pt, minimum height=0.8cm, minimum width=3.1cm, align=center,
+                font=\small, fill=#1!10, draw=#1!60!black},
+    box/.default=blue,
+    dec/.style={draw, diamond, aspect=2.4, inner sep=1pt, font=\scriptsize, align=center, fill=yellow!12, draw=orange!70!black},
+    arr/.style={-{Stealth[length=2.4mm]}, thick, black!70},
+    lab/.style={font=\scriptsize\itshape, text=black!65}]
+  \node[box=gray] (req) {Yêu cầu (UI / API)};
+  \node[box=violet, below=of req] (rec) {Coordinator: nhận,\\ sinh request\_id};
+  \node[box=blue, below=of rec] (data) {Patient Data Agent};
+  \node[box=red, right=3.2cm of data] (rej) {Trả lỗi kiểm tra};
+  \node[box=blue, below=of data] (dl) {DL Prediction Agent};
+  \node[box=blue, below=of dl] (rule) {Rule-Based Agent};
+  \node[box=teal, below=of rule] (kg) {KG/RAG Agent};
+  \node[box=magenta, below=of kg] (treat) {Treatment Info Agent};
+  \node[box=orange, below=of treat] (exp) {Explanation Agent};
+  \node[box=gray, below=of exp] (mon) {Monitoring Agent + $\mathcal{F}$};
+  \node[box=green, below=of mon] (out) {Báo cáo hỗ trợ quyết định};
+  \draw[arr] (req) -- (rec);
+  \draw[arr] (rec) -- node[lab,right]{có hồ sơ} (data);
+  \draw[arr] (data) -- node[lab,above=2pt,fill=white,inner sep=1pt]{không hợp lệ} (rej);
+  \draw[arr] (data) -- node[lab,right]{hợp lệ} (dl);
+  \draw[arr] (dl) -- (rule);
+  \draw[arr] (rule) -- (kg);
+  \draw[arr] (kg) -- node[lab,right]{có hồ sơ} (treat);
+  \draw[arr] (treat) -- (exp);
+  \draw[arr] ([yshift=-2mm]kg.west) -- ++(-0.55,0) |- node[lab,left,pos=0.25]{chỉ câu hỏi} (exp.west);
+  \draw[arr] (exp) -- (mon);
+  \draw[arr] (mon) -- (out);
+  \draw[arr] (rej.south) |- (mon.east);
+  \draw[arr] (rec.west) -- ++(-1.6,0) |- node[lab,above,pos=0.25,rotate=90]{chỉ có câu hỏi} (kg.west);
+  \draw[arr, red!70!black] ([yshift=2mm]kg.east) to[out=0,in=0,looseness=3.2] ([yshift=-2mm]kg.east);
+  \node[lab, text=red!70!black, align=left, anchor=west] at ([xshift=1.1cm]kg.east) {mâu thuẫn R10:\\ tra thêm ngưỡng};
+\end{tikzpicture}
+\caption{Luồng điều phối của Coordinator; cạnh đỏ là cạnh quay lui khi luật phát hiện mâu thuẫn}
+\label{fig:flow}
+\end{figure}
+
+Mã nguồn~\ref{lst:build} là phần dựng đồ thị LangGraph với các cạnh điều kiện; đồ thị sinh ra có đúng cấu trúc
+như Hình~\ref{fig:flow}.
+
+\begin{listing}[H]
+\begin{minted}{python}
+@staticmethod
+def _after_kg(state: State) -> str:
+    rules = state.get("rules") or {}
+    if rules.get("conflict") and not state.get("kg_followup_done"):
+        return "more_thresholds"               # quay lại KG/RAG Agent
+    return "explain"
+
+def _build(self):
+    g = StateGraph(State)
+    for name, fn in (("receive", self._receive), ("data", self._data), ("reject", self._reject),
+                     ("dl", self._dl), ("rules", self._rules), ("kg", self._kg),
+                     ("explain", self._explain), ("monitor", self._monitor)):
+        g.add_node(name, fn)
+    g.add_edge(START, "receive")
+    g.add_conditional_edges("receive", self._after_receive, {"ask": "kg", "data": "data"})
+    g.add_conditional_edges("data", self._after_data, {"valid": "dl", "invalid": "reject"})
+    g.add_edge("reject", "monitor")
+    g.add_conditional_edges("dl", self._after_dl, {"rules": "rules", "kg": "kg"})
+    g.add_edge("rules", "kg")
+    g.add_conditional_edges("kg", self._after_kg, {"more_thresholds": "kg", "explain": "explain"})
+    g.add_edge("explain", "monitor")
+    g.add_edge("monitor", END)
+    return g.compile()
+\end{minted}
+\caption{Dựng đồ thị điều phối (\texttt{agents/coordinator.py})}
+\label{lst:build}
+\end{listing}
+
+Hàm tổng hợp $\mathcal{F}$ (\codeinline{aggregate()}) trả về một đối tượng gồm các phần tách biệt:
+\codeinline{prediction} (kết quả mô hình), \codeinline{rules} (cờ luật), \codeinline{knowledge} (bằng chứng
+và đối chiếu ngưỡng), \codeinline{report} (báo cáo), \codeinline{degraded} (phần bị suy giảm),
+\codeinline{route} (đường đi) và \codeinline{messages} (toàn bộ message của các agent).
+
+% =========================================================================
+% CHUONG 4
+% =========================================================================
+\chapter{Dữ Liệu Và Mô Hình Dự Đoán}
+
+\section{Khảo sát và làm sạch dữ liệu}
+Tệp \codeinline{diabetes_prediction_dataset.csv} \cite{dataset} có 100.000 dòng, 8 đặc trưng
+(\codeinline{gender}, \codeinline{age}, \codeinline{hypertension}, \codeinline{heart_disease},
+\codeinline{smoking_history}, \codeinline{bmi}, \codeinline{HbA1c_level}, \codeinline{blood_glucose_level})
+và nhãn \codeinline{diabetes}. Không có ô trống, nhưng có ba vấn đề:
+\begin{itemize}[leftmargin=*]
+    \item 3.854 dòng trùng tuyệt đối và 18 dòng \codeinline{gender = Other} (quá ít để học) bị loại, còn
+          \textbf{96.128} dòng;
+    \item \codeinline{smoking_history = "No Info"} chiếm khoảng 36\%: đây là dữ liệu thiếu trá hình, được giữ
+          như một nhóm riêng thay vì xóa;
+    \item nhãn mất cân bằng: chỉ \textbf{8,82\%} dương tính (Hình~\ref{fig:eda_balance}).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.32\textwidth}\centering\includegraphics[width=\linewidth]{eda_label_balance.png}\caption{Phân bố nhãn}\label{fig:eda_balance}\end{subfigure}
+\hfill
+\begin{subfigure}{0.64\textwidth}\centering\includegraphics[width=\linewidth]{eda_correlation.png}\caption{Tương quan với nhãn}\end{subfigure}
+\caption{Mất cân bằng nhãn và tương quan đặc trưng}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{eda_numeric_kde.png}
+    \caption{Phân bố tuổi, BMI, HbA1c và đường huyết theo nhãn}
+    \label{fig:eda_kde}
+\end{figure}
+
+Một phát hiện quan trọng cho thiết kế hệ (Bảng~\ref{tab:hba1c}): theo tài liệu y khoa, HbA1c
+$\ge 6{,}5\%$ đã là ngưỡng chẩn đoán đái tháo đường, nhưng trong dataset nhóm 6,5--6,9\% chỉ có
+11,5\% được gán nhãn mắc bệnh. Mô hình học theo nhãn của dataset nên có thể báo nguy cơ thấp cho
+người có HbA1c đã đạt ngưỡng. Đây là lý do hệ cần Rule-Based Agent đối chiếu riêng với ngưỡng và luật
+R10 gắn cờ mâu thuẫn.
+
+\begin{table}[H]
+\centering
+\caption{Tỉ lệ mắc theo nhóm HbA1c và đường huyết trong dataset}
+\label{tab:hba1c}
+\begin{tabular}{lrr@{\hspace{1.4cm}}lrr}
+\toprule
+\textbf{HbA1c (\%)} & \textbf{Số dòng} & \textbf{Tỉ lệ mắc} & \textbf{Đường huyết (mg/dL)} & \textbf{Số dòng} & \textbf{Tỉ lệ mắc} \\
+\midrule
+< 5,7 & 36.258 & 0,0\% & < 126 & 27.010 & 0,0\% \\
+5,7--6,4 & 39.770 & 8,3\% & 126--199 & 58.565 & 7,8\% \\
+6,5--6,9 & 16.854 & \textbf{11,5\%} & $\ge$ 200 & 10.553 & 37,1\% \\
+$\ge$ 7,0 & 3.246 & 100,0\% & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+{\sloppy Dữ liệu được chia phân tầng 70/15/15 (67.288 / 14.420 / 14.420 dòng, cùng \codeinline{random_state=42}
+với v1). Tiền xử lý dùng \codeinline{StandardScaler} cho cột số và \codeinline{OneHotEncoder} cho cột danh
+mục, gói trong \codeinline{ColumnTransformer} và chỉ fit trên tập train. Hai bộ đặc trưng được huấn luyện:
+\emph{full} (8 đặc trưng) và \emph{screening} (6 đặc trưng, không có HbA1c và đường huyết) cho trường hợp
+người dùng chưa có xét nghiệm.\par}
+
+\section{Bốn mô hình và quy trình chọn}
+Bốn mô hình được so sánh: XGBoost, Gaussian Naive Bayes, Decision Tree và MLP đa tầng viết bằng NumPy
+thuần. MLP lấy từ Assignment 03, giữ nguyên forward/backpropagation viết tay, trọng số lớp, L2 và dừng sớm
+theo PR-AUC trên tập val; v2 thêm móc nối để Optuna cắt sớm lượt thử kém (Mã nguồn~\ref{lst:mlp}).
+
+\begin{listing}[H]
+\begin{minted}{python}
+def _backward(self, y_batch, cache):
+    y_batch = y_batch.reshape(-1, 1)
+    n = len(y_batch)
+    activations, z_values = cache["activations"], cache["z_values"]
+    w = np.where(y_batch == 1, self.class_weight_[1], self.class_weight_[0])
+    d_z = w * (activations[-1] - y_batch) / n          # đạo hàm BCE + sigmoid theo z của lớp ra
+    grad_w, grad_b = [None] * len(self.weights), [None] * len(self.biases)
+    for i in reversed(range(len(self.weights))):
+        grad_w[i] = activations[i].T @ d_z + (self.l2 / n) * self.weights[i]
+        grad_b[i] = np.sum(d_z, axis=0, keepdims=True)
+        if i > 0:
+            d_z = (d_z @ self.weights[i].T) * (z_values[i - 1] > 0)   # đạo hàm ReLU
+    return grad_w, grad_b
+\end{minted}
+\caption{Lan truyền ngược của MLP NumPy (\texttt{dl/models.py})}
+\label{lst:mlp}
+\end{listing}
+
+Gradient của MLP được kiểm bằng sai phân hữu hạn trong \codeinline{tests/test_dl.py} (sai số $<10^{-6}$).
+Quy trình cho mỗi bộ đặc trưng:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Optuna} (TPE) dò siêu tham số trên tập val theo PR-AUC: 30 lượt cho XGBoost, Decision Tree
+          và MLP, 15 lượt cho Gaussian NB (một siêu tham số); MLP được cắt sớm bằng MedianPruner;
+    \item cấu hình tốt nhất của mỗi mô hình được \textbf{chạy lại 5 seed} để báo trung bình $\pm$ độ lệch chuẩn;
+    \item \textbf{chọn} theo PR-AUC trung bình trên val; các mô hình kém mô hình đứng đầu chưa tới một độ lệch
+          chuẩn được coi là ngang nhau, khi đó chọn mô hình đơn giản hơn (Gaussian NB < Decision Tree < MLP <
+          XGBoost); có thể ép mô hình bằng biến \codeinline{DL_SERVED_MODEL};
+    \item hiệu chỉnh xác suất bằng temperature scaling hoặc isotonic, chọn cách có Brier thấp hơn bằng
+          cross-fitting hai nửa tập val; ngưỡng phân loại tối đa F1 trên val;
+    \item \textbf{tập test chỉ dùng một lần} để báo cáo, không dùng để chọn.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{optuna_history.png}
+    \caption{Lịch sử Optuna trên bộ full: PR-AUC trên val của từng lượt thử và giá trị tốt nhất tới lúc đó}
+    \label{fig:optuna}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Siêu tham số tốt nhất (bộ full)}
+\label{tab:params}
+\begin{tabularx}{\textwidth}{p{3.5cm}X}
+\toprule
+\textbf{Mô hình} & \textbf{Siêu tham số} \\
+\midrule
+XGBoost & 650 cây, độ sâu 3, learning rate 0,028, subsample 0,75, colsample 0,71, min\_child\_weight 10, \codeinline{scale_pos_weight} $=\sqrt{N_0/N_1}$ \\
+MLP NumPy & 2 lớp ẩn 64--32, learning rate 0,186, L2 $2{,}6\cdot10^{-6}$, batch 512; dừng ở epoch 66 (3.073 tham số); 9/30 lượt thử bị cắt sớm \\
+Decision Tree & độ sâu 15, tối thiểu 112 mẫu ở lá, entropy, \codeinline{class_weight="balanced"} \\
+Gaussian NB & \codeinline{var_smoothing} $= 0{,}0081$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{mlp_learning_curve.png}
+    \caption{Đường học của MLP NumPy qua 5 seed: PR-AUC trên val và train loss}
+    \label{fig:mlp_curve}
+\end{figure}
+
+\section{Kết quả}
+\begin{table}[H]
+\centering
+\caption{Kết quả 4 mô hình, trung bình $\pm$ độ lệch chuẩn qua 5 seed}
+\label{tab:models}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc|cc}
+\toprule
+& \multicolumn{4}{c|}{\textbf{Bộ full (8 đặc trưng)}} & \multicolumn{2}{c}{\textbf{Bộ screening}} \\
+\textbf{Mô hình} & \textbf{val PR-AUC} & \textbf{test PR-AUC} & \textbf{test F1} & \textbf{test ROC} & \textbf{val PR-AUC} & \textbf{test PR-AUC} \\
+\midrule
+\textbf{XGBoost} & \textbf{0,887 $\pm$ 0,003} & \textbf{0,876 $\pm$ 0,006} & 0,810 & 0,977 & \textbf{0,359} & 0,308 \\
+MLP NumPy & 0,873 $\pm$ 0,005 & 0,857 $\pm$ 0,007 & 0,795 & 0,970 & 0,356 & 0,308 \\
+Decision Tree & 0,867 & 0,859 & 0,810 & 0,970 & 0,324 & 0,285 \\
+Gaussian NB & 0,510 & 0,485 & 0,535 & 0,906 & 0,280 & 0,244 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent XGBoost đứng đầu trên val ở cả hai bộ và không có mô hình nào nằm trong một độ lệch chuẩn của nó,
+nên được chọn làm \textbf{mô hình phục vụ}. MLP NumPy kém khoảng 0,015 PR-AUC; Decision Tree và Gaussian NB
+không đổi theo seed. Gaussian NB kém hẳn vì giả định độc lập và phân phối chuẩn không hợp với HbA1c và đường
+huyết vốn chỉ nhận 18 giá trị rời rạc. Bộ screening có PR-AUC thấp hơn nhiều: thông tin chẩn đoán nằm chủ yếu
+ở hai xét nghiệm.
+
+\begin{table}[H]
+\centering
+\caption{Mô hình phục vụ (XGBoost, seed tốt nhất trên val) trên tập test}
+\label{tab:served}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Bộ} & \textbf{PR-AUC} & \textbf{ROC-AUC} & \textbf{F1} & \textbf{Precision} & \textbf{Recall} & \textbf{Brier} & \textbf{Ngưỡng} \\
+\midrule
+full & 0,883 & 0,977 & 0,811 & 0,947 & 0,709 & 0,024 & 0,449 \\
+screening & 0,308 & 0,827 & 0,366 & 0,325 & 0,419 & 0,069 & 0,234 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{test_evaluation.png}
+    \caption{Đường Precision--Recall của 4 mô hình, reliability diagram và ma trận nhầm lẫn của mô hình phục vụ (bộ full, tập test)}
+    \label{fig:test_eval}
+\end{figure}
+
+Trên tập test bộ full, mô hình phục vụ có 902 dương tính đúng, 51 dương tính giả, 370 âm tính giả và
+13.097 âm tính đúng; cả hai bộ đều chọn temperature scaling khi hiệu chỉnh. Toàn bộ thông tin trên được
+ghi trong \codeinline{dl/models/model_card.json} gồm đủ bảy mục mà mục 7.1 của tài liệu yêu cầu: kiến trúc,
+dataset, tên và thứ tự đặc trưng, tiền xử lý, định dạng output, phiên bản, metric; kèm phần giới hạn
+(độ chính xác cao trên test không có nghĩa là đã kiểm chứng lâm sàng).
+
+% =========================================================================
+% CHUONG 5
+% =========================================================================
+\chapter{Knowledge Graph Và Cơ Sở Dữ Liệu Đồ Thị}
+
+\section{Nguồn dữ liệu}
+Tri thức lấy từ 20 trang của Nhà thuốc Long Châu \cite{longchau}: 5 trang bệnh (đái tháo đường, tuýp 1,
+tuýp 2, hạ đường huyết, bệnh tim mạch), 12 bài viết (triệu chứng, chỉ số HbA1c và đường huyết, biến
+chứng, yếu tố nguy cơ, hút thuốc, béo phì, chế độ ăn, phòng ngừa, nhóm thuốc...) và 3 trang thuốc
+(Metformin, Dorocron MR -- gliclazide, Forxiga -- dapagliflozin). \codeinline{robots.txt} cho phép các mục
+này nhưng Cloudflare chặn request tự động (HTTP 403), nên trang được lưu bằng trình duyệt; HTML gốc không
+được đưa lên repo vì là nội dung có bản quyền. Danh sách đầy đủ 65 trang đã chọn sẵn trong
+\codeinline{kb/seed_urls_v2.csv} để mở rộng sau.
+
+Để tri thức không phụ thuộc một nguồn, KG được bổ sung thêm hai nguồn chính thống hơn:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{12 bài của Vinmec} \cite{vinmec}: bệnh tiểu đường tuýp 1, tuýp 2, tổng quan đái tháo đường,
+          triệu chứng, biến chứng mạn tính và cấp tính, HbA1c, xét nghiệm chẩn đoán, tiền đái tháo đường,
+          phác đồ điều trị tuýp 2, hạ đường huyết, chế độ ăn. \codeinline{robots.txt} của Vinmec cho phép nên
+          trang được tải tự động (\codeinline{python -m kb.fetch_sources}); bộ tách chỉ lấy khung bài viết, bỏ
+          khung tác giả, Hotline, cookie, link bài liên quan và lời mời đặt lịch.
+    \item \textbf{2 văn bản PDF của Bộ Y tế}: Quyết định 3319/QĐ-BYT (2017) \emph{Hướng dẫn chẩn đoán và điều trị
+          đái tháo đường típ 2} \cite{byt3319} và Quyết định 3798/QĐ-BYT (2017) \emph{Quy trình lâm sàng chẩn
+          đoán và điều trị đái tháo đường típ 2} \cite{byt3798}. Văn bản được trích bằng \codeinline{pdftotext},
+          chia mục theo tiêu đề số La Mã, số thứ tự và ``Phụ lục''; danh mục tài liệu tham khảo bị bỏ.
+\end{itemize}
+Tổng cộng 34 nguồn, 480 chunk (Long Châu 297, Vinmec 101, Bộ Y tế 82). Loại nguồn được suy ra từ URL nên
+cả ba nguồn đi chung một đường ống.
+
+\section{Ontology và đường ống dựng đồ thị}
+Ontology là \emph{đóng}: 8 loại thực thể (Disease, Symptom, RiskFactor, Test, Drug, DrugClass,
+SideEffect, Lifestyle) và 9 loại quan hệ có ràng buộc miền (Bảng~\ref{tab:ontology}). Thêm 8 node
+\codeinline{Feature} (cột của dataset) nối \codeinline{MAPS_TO} tới thực thể tương ứng: đây là chỗ
+mô hình dự đoán và tri thức gặp nhau.
+
+\begin{table}[H]
+\centering
+\caption{Các loại quan hệ, miền và số lượng}
+\label{tab:ontology}
+\begin{tabularx}{\textwidth}{p{4.1cm}Xr}
+\toprule
+\textbf{Quan hệ} & \textbf{Từ $\rightarrow$ tới} & \textbf{Số lượng} \\
+\midrule
+\codeinline{HAS_RISK_FACTOR} & Disease $\rightarrow$ RiskFactor / Disease & 333 \\
+\codeinline{HAS_SYMPTOM} & Disease $\rightarrow$ Symptom & 279 \\
+\codeinline{TREATED_BY} & Disease $\rightarrow$ Drug / DrugClass / Lifestyle & 253 \\
+\codeinline{PREVENTED_BY} & Disease $\rightarrow$ Lifestyle & 167 \\
+\codeinline{HAS_COMPLICATION} & Disease $\rightarrow$ Disease & 203 \\
+\codeinline{HAS_SIDE_EFFECT} & Drug / DrugClass $\rightarrow$ SideEffect & 98 \\
+\codeinline{DIAGNOSED_BY} & Disease $\rightarrow$ Test (124 quan hệ có ngưỡng số) & 210 \\
+\codeinline{CONTRAINDICATED_IN} & Drug / DrugClass $\rightarrow$ Disease & 51 \\
+\codeinline{BELONGS_TO} & Drug $\rightarrow$ DrugClass & 26 \\
+\midrule
+\codeinline{MAPS_TO} & Feature $\rightarrow$ Test / RiskFactor / Disease & 37 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=0.35cm and 0.45cm,
+    box/.style={draw, rounded corners=3pt, minimum height=1.05cm, text width=2.35cm, align=center,
+                font=\scriptsize, fill=#1!10, draw=#1!60!black},
+    box/.default=teal,
+    arr/.style={-{Stealth[length=2.2mm]}, thick, black!70}]
+  \node[box=gray] (html) {34 nguồn: Long Châu, Vinmec, PDF Bộ Y tế};
+  \node[box, right=of html] (parse) {Tách mục theo tiêu đề, chia 480 chunk};
+  \node[box=orange, right=of parse] (llm) {LLM trích thực thể / quan hệ (561 tác vụ)};
+  \node[box=red, right=of llm] (val) {Kiểm chứng bằng code};
+  \node[box, below=0.9cm of val] (merge) {Gộp thực thể trùng};
+  \node[box, left=of merge] (feat) {Cầu nối Feature};
+  \node[box=blue, left=of feat] (neo) {Nạp Neo4j + embedding};
+  \node[box=violet, left=of neo] (cy) {Xuất \texttt{DB\_diabet.cypher}};
+  \draw[arr] (html) -- (parse); \draw[arr] (parse) -- (llm); \draw[arr] (llm) -- (val);
+  \draw[arr] (val) -- (merge); \draw[arr] (merge) -- (feat); \draw[arr] (feat) -- (neo); \draw[arr] (neo) -- (cy);
+\end{tikzpicture}
+\caption{Đường ống dựng Knowledge Graph (\texttt{kb/build\_kg.ipynb})}
+\label{fig:kg_pipeline}
+\end{figure}
+
+Các bước chính:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Tách và chia chunk:} mỗi tiêu đề mở một mục; mục dài được cắt theo đoạn (khoảng 320 từ).
+          \textbf{Các mục ``Liều dùng / Cách dùng / Quá liều / Quên liều / Chỉnh liều'' của trang thuốc bị bỏ
+          ngay ở bước này}, nên KG không bao giờ chứa liều thuốc, kể cả trong đoạn văn cho RAG. Với Vinmec và văn bản
+          Bộ Y tế, liều viết lẫn trong đoạn văn nên mục ``cách sử dụng'' và \textbf{từng dòng có liều} (số kèm
+          mg/mcg/UI/đơn vị/viên, hoặc chữ ``liều''; giữ mg/dL, mmol/L của xét nghiệm) cũng bị bỏ.
+    \item \textbf{Trích xuất bằng LLM:} ba loại tác vụ: \emph{guided} (tên mục khớp luật, ví dụ ``Triệu chứng''
+          $\rightarrow$ \codeinline{HAS_SYMPTOM}, LLM chỉ liệt kê thực thể), \emph{generic} (LLM trích bộ ba theo
+          ontology), \emph{threshold} (trích ngưỡng chẩn đoán dạng số). LLM nộp kết quả qua một ``tool'' có
+          schema Pydantic; kết quả được cache theo nội dung nên chạy lại không tốn thời gian.
+    \item \textbf{Kiểm chứng bằng code:} câu trích phải có nguyên văn trong đoạn (khớp $\ge 90\%$), tên thực thể
+          phải xuất hiện trong văn bản, quan hệ đúng miền, con số ngưỡng phải có trong câu trích. Giữ 2.063 bản
+          ghi, loại 457 (275 sai miền, 125 tên không có trong văn bản, 21 tên quá chung chung, 36 lý do khác).
+          Tỉ lệ chấp nhận: guided 99,4\%, threshold 90,7\%, generic 71,2\%. Tác vụ mà LLM vẫn trả sai schema sau
+          các lần thử lại (ví dụ ngưỡng huyết áp đơn vị mmHg) được bỏ qua thay vì làm dừng cả đường ống.
+    \item \textbf{Gộp thực thể:} khóa không dấu + từ điển đồng nghĩa (tiểu đường = đái tháo đường, type/tuýp,
+          cao huyết áp = tăng huyết áp); hai thực thể cùng loại có cosine bge-m3 $\ge 0{,}95$ thì gộp; vùng
+          0,92--0,95 theo quyết định duyệt tay (85 cặp, 71 gộp).
+\end{itemize}
+Chất lượng đo trên mẫu 50 quan hệ ngẫu nhiên của KG 34 nguồn: \textbf{precision 0,66} (Long Châu 0,65 trên 26 mẫu,
+Vinmec 0,79 trên 14, Bộ Y tế 0,50 trên 10). Mẫu được chấm chặt: quan hệ đúng sự thật nhưng sai chiều (``nhiễm toan
+ceton $\rightarrow$ biến chứng $\rightarrow$ đái tháo đường''), sai loại (phòng ngừa ghi thành điều trị), tên thực thể chung
+chung (``biến chứng của bệnh'') hay mục tiêu điều trị bị ghi thành ngưỡng chẩn đoán đều tính là sai. Lỗi tập trung ở văn
+bản Bộ Y tế (bảng mục tiêu điều trị, mức giảm HbA1c của thuốc). Đây là lý do ngưỡng dùng để đối chiếu bệnh nhân phải qua
+bước lọc đồng thuận dưới đây.
+
+Khi có nhiều nguồn, cùng một ngưỡng xuất hiện nhiều lần và LLM đôi khi trích sai một con số (ví dụ ``đái tháo đường
+khi HbA1c $\ge$ 5,7\%'' hay mục tiêu điều trị ``HbA1c $<$ 7\%''). Vì vậy trước khi đối chiếu chỉ số bệnh nhân,
+\codeinline{retrieval/kg_tools.py: diagnostic_consensus} chỉ giữ ngưỡng \emph{chẩn đoán} (bình thường, tiền đái tháo
+đường, đái tháo đường, hạ đường huyết, rối loạn đường huyết đói) có giá trị hợp lý theo đơn vị. Trong mỗi nhóm
+(tình trạng, xét nghiệm, phép so sánh, đơn vị), nó lấy giá trị được nhiều nguồn đồng thuận nhất. Rule Agent cũng chọn
+ngưỡng theo cùng nguyên tắc đồng thuận và ghi ``$k/n$ nguồn đồng thuận'' vào nguồn của luật.
+
+\section{Cơ sở dữ liệu đồ thị}
+\begin{table}[H]
+\centering
+\caption{Quy mô graph database (nhãn \texttt{DKG2})}
+\label{tab:kgsize}
+\begin{tabularx}{\textwidth}{p{3.4cm}X}
+\toprule
+\textbf{Thành phần} & \textbf{Số lượng} \\
+\midrule
+Thực thể & 1.257: Disease 299, Symptom 232, Lifestyle 218, RiskFactor 198, SideEffect 94, Test 84, Drug 80, DrugClass 44, Feature 8 \\
+Đoạn văn, trang nguồn & 480 Chunk (có embedding), 34 Source \\
+Quan hệ & 1.620 quan hệ ngữ nghĩa + 37 \codeinline{MAPS_TO} + 2.343 \codeinline{MENTIONS} (chunk $\rightarrow$ thực thể) + 480 \codeinline{FROM} (chunk $\rightarrow$ trang) \\
+Tổng & 1.771 node, 4.480 quan hệ \\
+Chỉ mục & ràng buộc \codeinline{id} duy nhất; fulltext trên tên thực thể; 2 vector index (cosine, 1024 chiều) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent Mỗi quan hệ ngữ nghĩa mang \codeinline{evidence} (câu trích nguyên văn), \codeinline{source_urls} và
+\codeinline{confidence}; quan hệ \codeinline{DIAGNOSED_BY} còn có \codeinline{op}, \codeinline{value},
+\codeinline{value_max}, \codeinline{unit}. Ví dụ thật: (Đái tháo đường tuýp 2) --\codeinline{HAS_SYMPTOM}$\rightarrow$
+(Ăn nhiều) với câu trích \emph{``Bốn triệu chứng điển hình của tăng đường huyết là: Ăn nhiều, uống nhiều,
+tiểu nhiều, gầy nhiều.''}; (Đái tháo đường) --\codeinline{DIAGNOSED_BY} \{$\ge$ 6,5 \%\}$\rightarrow$ (HbA1c)
+với câu trích \emph{``HbA1c $\ge$ 6,5\%: Đái tháo đường.''}. Neo4j Community chỉ có một database người dùng
+nên mọi node của v2 mang nhãn \codeinline{DKG2}, không lẫn với KG của v1 (nhãn \codeinline{DKG}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{kg_relation_types.png}
+    \caption{Các kiểu quan hệ của KG minh họa bằng quan hệ thật quanh ``Đái tháo đường tuýp 2'' và ``Metformin''}
+    \label{fig:kg_types}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{kg_t2_overview.png}
+    \caption{Đái tháo đường tuýp 2 và tối đa ba quan hệ mỗi loại (ưu tiên quan hệ được nhiều nguồn ghi nhận)}
+    \label{fig:kg_t2}
+\end{figure}
+
+\subsection{Khởi tạo từ \texttt{DB\_diabet.cypher}}
+Theo yêu cầu của tài liệu, graph database được đóng gói thành tệp \codeinline{kb/DB_diabet.cypher}
+(20,6 MB, có cả embedding). Tệp gồm ba phần: phần đầu ghi số node và quan hệ để tự kiểm tra; ràng buộc
+và chỉ mục; node và quan hệ được nạp theo lô bằng \codeinline{UNWIND ... MERGE} nên chạy lại nhiều lần
+không tạo bản trùng. Lệnh \codeinline{python -m kb.init_db --reset} xóa node nhãn \codeinline{DKG2}, nạp tệp
+(268 câu lệnh, mỗi lô 25 node để vừa heap mặc định 1 GB của Neo4j, khoảng 1 phút) rồi tự kiểm tra: số node/quan hệ khớp phần đầu tệp, mọi quan hệ có câu
+trích và URL, chỉ mục ở trạng thái ONLINE và 17 truy vấn mẫu trong \codeinline{kb/queries.cypher} đều trả
+kết quả. Máy khác chỉ cần tệp này là dựng lại đúng database, không cần LLM hay trang web gốc.
+
+\begin{listing}[H]
+\begin{minted}{text}
+// @viz_two_hops: 2 bước: đái tháo đường → biến chứng → triệu chứng của biến chứng
+MATCH p = (d:DKG2:Disease {name_key: 'dai thao duong'})-[:HAS_COMPLICATION]->(c:DKG2:Disease)
+          -[:HAS_SYMPTOM]->(s:DKG2:Symptom)
+RETURN p LIMIT 20;
+
+// @hba1c_thresholds: ngưỡng chẩn đoán dựa trên HbA1c (thuộc tính số trên quan hệ)
+MATCH (d:DKG2:Disease)-[r:DIAGNOSED_BY]->(t:DKG2:Test)
+WHERE t.name_key CONTAINS 'hba1c' AND r.op IS NOT NULL
+RETURN d.name, t.name, r.op, r.value, r.value_max, r.unit, r.evidence[0]
+ORDER BY r.value;
+\end{minted}
+\caption{Hai truy vấn mẫu trong \texttt{kb/queries.cypher}}
+\label{lst:cypher}
+\end{listing}
+
+\section{Truy xuất lai sáu bước}
+KG/RAG Agent gọi \codeinline{retrieval/hybrid.py}, hiện thực đúng sáu bước ở mục 7.2 của tài liệu:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Hiểu câu hỏi:} LLM tách ý định (triệu chứng, chẩn đoán, điều trị, thuốc...) và tên thực thể;
+          LLM lỗi thì dùng luật từ khóa;
+    \item \textbf{Nhận diện thực thể:} tìm node khớp bằng fulltext (tên, không dấu) kết hợp vector (nghĩa);
+    \item \textbf{Truy xuất đồ thị:} duyệt 1--2 bước theo quan hệ hợp với ý định, tra thuốc, đối chiếu chỉ số
+          với ngưỡng;
+    \item \textbf{Truy xuất tài liệu:} tìm đoạn văn bằng vector (bge-m3) và BM25, gộp bằng RRF;
+    \item \textbf{Xếp hạng bằng chứng:} RRF có trọng số (đoạn văn 1,0, đồ thị 0,6); quan hệ đồ thị được đoạn văn
+          xác nhận (câu trích nằm trong đoạn văn tìm được) được đẩy lên ngay sau đoạn văn đó; bỏ trùng;
+    \item \textbf{Ghi nguồn:} mỗi bằng chứng giữ \codeinline{url}, \codeinline{title}, câu trích để báo cáo trích dẫn [n].
+\end{enumerate}
+Mỗi bước chịu lỗi riêng: nếu Ollama tắt (không có embedding) thì vẫn còn fulltext và BM25. Kết quả
+truy xuất được coi là \emph{bằng chứng hỗ trợ}, không phải chẩn đoán.
+
+% =========================================================================
+% CHUONG 6
+% =========================================================================
+\chapter{Các Agent Chuyên Biệt}
+
+\section{Patient Data Agent}
+Agent kiểm tra và chuẩn hóa hồ sơ hoàn toàn bằng code, không dùng LLM: chuyển chữ tiếng Việt sang mã
+(``nữ'' $\rightarrow$ Female, ``có'' $\rightarrow$ 1, ``đang hút'' $\rightarrow$ current), nhận số có dấu phẩy
+(``24,5''), tính BMI từ cân nặng và chiều cao, đổi đường huyết mmol/L sang mg/dL ($\times$ 18), kiểm tra miền
+giá trị sinh lý (sai $\rightarrow$ lỗi, dừng luồng) và miền dữ liệu đã huấn luyện (ngoài miền $\rightarrow$
+cảnh báo). Thiếu HbA1c hoặc đường huyết thì chọn bộ \emph{screening} nhưng vẫn giữ chỉ số đã có để luật và
+KG đối chiếu được với ngưỡng.
+
+\section{DL Prediction Agent}
+Agent gọi dịch vụ suy luận \codeinline{dl/predictor.py}: hồ sơ $\rightarrow$ tiền xử lý $\rightarrow$ mô hình
+$\rightarrow$ xác suất thô $\rightarrow$ hiệu chỉnh $\rightarrow$ so với ngưỡng, trả về nhãn, xác suất và cờ
+\emph{vùng xám} ($|p - \text{ngưỡng}| < 0{,}1$). Sau đó tính SHAP (permutation explainer, dùng được cho mọi
+loại mô hình) cho 5 đặc trưng ảnh hưởng nhất, và \emph{what-if} cho yếu tố thay đổi được: BMI về 24,9 nếu
+đang thừa cân, bỏ thuốc lá nếu đang hút. Ví dụ, một phụ nữ 52 tuổi có HbA1c 6,1\% và BMI 33 có xác suất
+18\%; nếu BMI về 24,9 thì còn 7,5\%.
+
+\section{Rule-Based Agent}
+Luật được khai báo trong \codeinline{agents/rules.yaml}; biểu thức \codeinline{when} được đánh giá bằng một bộ
+đánh giá AST an toàn (chỉ so sánh, and/or/not, số học cơ bản, không dùng \codeinline{eval}). Ngưỡng của luật
+\textbf{ưu tiên lấy từ Knowledge Graph} kèm URL nguồn (khi nhiều nguồn ghi khác nhau thì lấy giá trị đồng thuận); không có thì dùng giá trị mặc định có ghi nguồn.
+Mọi cờ ghi rõ ``chưa được chuyên gia y tế duyệt''.
+
+\begin{table}[H]
+\centering
+\caption{15 luật của Rule-Based Agent}
+\label{tab:rules}
+\begin{tabularx}{\textwidth}{p{1cm}Xp{1.9cm}p{1.6cm}}
+\toprule
+\textbf{Luật} & \textbf{Điều kiện} & \textbf{Mức} & \textbf{Xem lại} \\
+\midrule
+R01 & HbA1c $\ge$ 6,5\% (ngưỡng từ KG) & cao & \\
+R02 & 5,7\% $\le$ HbA1c < 6,5\%: tiền đái tháo đường & trung bình & \\
+R03 & Đường huyết $\ge$ 200 mg/dL (bất kỳ, từ KG) & cao & \\
+R04 & 126 $\le$ đường huyết < 200: \emph{nếu} đo lúc đói thì đạt ngưỡng (giả định) & trung bình & \\
+R05 / R06 & BMI $\ge$ 30 (béo phì) / 25--30 (thừa cân) & TB / thấp & \\
+R07 & Tuổi $\ge$ 45: nên tầm soát (nguồn KG ``Tuổi $\ge$ 45'') & thấp & \\
+R08 / R09 & Tăng huyết áp hoặc bệnh tim / đang hút thuốc & thấp & \\
+\textbf{R10} & \textbf{Mô hình báo thấp nhưng R01 hoặc R03 kích hoạt: mâu thuẫn} & cao & có \\
+R11 & Mô hình báo cao nhưng HbA1c và đường huyết đều dưới ngưỡng & trung bình & có \\
+R12 & Xác suất trong vùng xám & trung bình & có \\
+R13 & Chưa có xét nghiệm, dùng mô hình sàng lọc & trung bình & \\
+R14 & Có chỉ số ngoài miền dữ liệu huấn luyện & trung bình & có \\
+R15 & Xác suất $\ge$ 80\%: nên đi khám sớm & cao & \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{listing}[H]
+\begin{minted}{yaml}
+params:
+  hba1c_diabetes:
+    default: 6.5
+    unit: "%"
+    kg: {feature: HbA1c_level, condition: "^(benh )?(dai thao duong|tieu duong)( tuyp 2)?$",
+         ops: [">=", ">"], field: value}
+rules:
+  - id: R10
+    name: Mâu thuẫn giữa mô hình và ngưỡng chẩn đoán
+    when: "prediction == 0 and (R01 or R03)"
+    severity: high
+    needs_review: true
+    message: "Mô hình báo nguy cơ thấp ({probability:.1%}) nhưng chỉ số xét nghiệm đã đạt
+              ngưỡng chẩn đoán theo tài liệu: kết quả mâu thuẫn, cần người có chuyên môn xem lại"
+\end{minted}
+\caption{Một tham số lấy từ KG và luật mâu thuẫn R10 (\texttt{agents/rules.yaml})}
+\label{lst:rules}
+\end{listing}
+
+\section{KG/RAG Agent}
+Với câu hỏi, agent gọi truy xuất lai sáu bước. Với hồ sơ, agent tự sinh truy vấn: đối chiếu HbA1c và
+đường huyết với các ngưỡng chẩn đoán trong KG (ghi rõ ngưỡng ``lúc đói'' chỉ là giả định vì dataset không
+ghi thời điểm đo), tra yếu tố nguy cơ ứng với các đặc trưng SHAP nổi bật qua node Feature, và tra cách
+phòng ngừa khi nguy cơ cao. Chưa đủ 3 bằng chứng thì tự viết lại truy vấn (đổi từ đồng nghĩa) và thử lại.
+Khi Coordinator gửi \codeinline{focus="thresholds"} (mâu thuẫn R10), agent chỉ tra ngưỡng chẩn đoán.
+
+\section{Treatment Info Agent (mở rộng)}
+\label{sec:treatment}
+Agent này không có trong tài liệu kiến trúc; nó được thêm để báo cáo nêu thẳng kết luận và các thuốc thường
+dùng, nhưng vẫn giữ hai yêu cầu an toàn ở mục 10. Agent chạy hoàn toàn bằng code (không LLM), sau KG/RAG Agent
+và chỉ khi có hồ sơ.
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Kết luận} dựa trên cờ luật, tức ngưỡng xét nghiệm lấy từ KG, \emph{không} dựa trên xác suất của
+          mô hình: HbA1c hoặc đường huyết bất kỳ đạt ngưỡng (R01, R03) $\rightarrow$ ``Đạt tiêu chuẩn chẩn đoán đái tháo
+          đường theo ngưỡng xét nghiệm''; đường huyết đạt ngưỡng nếu đo lúc đói (R04) $\rightarrow$ ``đạt ngưỡng nếu đo lúc
+          đói, cần xét nghiệm lại''; HbA1c vùng 5,7--6,4\% (R02) $\rightarrow$ ``tiền đái tháo đường''; chỉ mô hình báo cao
+          $\rightarrow$ ``nguy cơ cao theo mô hình, chưa đủ xét nghiệm để kết luận''. Nhờ vậy đầu ra của mô hình
+          không bao giờ bị trình bày thành chẩn đoán.
+    \item \textbf{Thuốc và biện pháp thường dùng} lấy từ quan hệ \codeinline{TREATED_BY} của KG (đái tháo đường tuýp 2,
+          hoặc tiền đái tháo đường), xếp theo số nguồn ghi nhận, tối đa 5 thuốc và 3 biện pháp lối sống. Với tiền đái
+          tháo đường chỉ giữ thuốc cũng là thuốc điều trị đái tháo đường (Metformin), loại thuốc hạ áp bị trích lẫn.
+          Mỗi mục là một bằng chứng có câu trích và URL (xem ở tab Bằng chứng và trong kết quả API; báo cáo không in số
+          trích dẫn ở mục này cho dễ đọc); câu trích chứa liều bị loại; báo cáo dặn không tự mua, tự dùng thuốc. Đây là thông tin tham khảo từ tài liệu, không phải đơn thuốc cho cá nhân, và không có liều.
+\end{itemize}
+Với hồ sơ HbA1c 7,5\%, đường huyết 220 mg/dL, agent kết luận ``đạt tiêu chuẩn chẩn đoán'' và liệt kê Metformin
+(7 nguồn), Insulin (6), Dapagliflozin, Canagliflozin, Gliclazide cùng chế độ ăn và thay đổi lối sống. Neo4j lỗi thì
+agent vẫn trả kết luận, chỉ thiếu phần thuốc và ghi chế độ suy giảm.
+
+\section{Explanation Agent}
+Theo yêu cầu rút gọn, báo cáo chỉ ghi kết quả, không có phần diễn giải dài và mục giới hạn, và viết bằng lời
+thường để người bệnh đọc hiểu được:
+\begin{itemize}[leftmargin=*]
+    \item \emph{Kết luận}: một câu in đậm theo mức (ví dụ ``Chỉ số xét nghiệm của bạn đang ở mức của bệnh tiểu
+          đường'', ``Bạn đang ở giai đoạn tiền tiểu đường''), giải thích từng chỉ số bằng lời (``HbA1c, tức đường huyết
+          trung bình 2--3 tháng gần đây, của bạn là 6,6\%. Từ 6,5\% trở lên là mức của bệnh tiểu đường''), lưu ý khi có
+          mâu thuẫn và một lời khuyên nên làm gì tiếp. Chưa có xét nghiệm thì không trấn an mà khuyên đi xét nghiệm;
+    \item \emph{Biện pháp và thuốc thường dùng}: câu mở đầu theo mức kết luận, ``những việc bạn có thể bắt đầu ngay''
+          (biện pháp lối sống viết thành việc cần làm, ví dụ ``Thay đổi chế độ ăn'', mỗi nhóm một mục, bỏ mục quá chung),
+          ``các thuốc có thể dùng'' và lời dặn không tự mua, tự dùng; mục này
+          không in số trích dẫn;
+    \item \emph{Chi tiết kỹ thuật}: xác suất của mô hình, mã cờ luật, chỉ số đạt ngưỡng (dành cho bác sĩ);
+    \item \emph{Trả lời} khi có câu hỏi.
+\end{itemize}
+Báo cáo không in danh sách nguồn; mỗi thông tin y khoa vẫn có trích dẫn [n] trỏ tới bằng chứng có URL ở tab
+``Bằng chứng \& ngưỡng'' và trong kết quả API (\codeinline{knowledge.evidence}), nên yêu cầu truy được nguồn ở mục 10
+vẫn đạt. Phần hồ sơ dựng
+hoàn toàn bằng code nên không thể sai số liệu và trả về trong khoảng 1--2 giây. Khi có câu hỏi, LLM trả lời
+2--4 câu với trích dẫn [n]; câu trả lời được \textbf{tự kiểm bằng code} (Mã nguồn~\ref{lst:selfcheck}), không đạt
+thì viết lại tối đa hai lần; vẫn không đạt, LLM lỗi hoặc không có bằng chứng thì dùng câu trả lời dạng template
+(\emph{template-based reasoning} theo tài liệu). Toàn bộ báo cáo cũng được tự kiểm lần cuối.
+
+\begin{listing}[H]
+\begin{minted}{python}
+def self_check(narrative: str, ctx: dict) -> list[str]:
+    issues = []
+    cited = [int(n) for n in re.findall(r"\[(\d+)\]", narrative)]
+    if any(not 1 <= n <= len(ctx["evidence"]) for n in cited):
+        issues.append("Trích dẫn không tồn tại")
+    for raw, unit in NUMBER_WITH_UNIT.findall(narrative):      # %, mg/dL, mmol/L
+        if not any(abs(float(raw.replace(",", ".")) - a) <= TOLERANCE for a in allowed_numbers(ctx)):
+            issues.append(f"Con số {raw}{unit} không khớp kết quả mô hình hay nguồn")
+    if DOSAGE.search(narrative):                               # mg, viên, "uống 2", "liều 500"
+        issues.append("Không được nêu liều/hàm lượng thuốc")
+    # ... không khẳng định người dùng mắc bệnh; phải nêu mâu thuẫn nếu có R10;
+    #     câu áp ngưỡng 'lúc đói' vào số đo của người dùng phải nói rõ là giả định
+    return issues
+\end{minted}
+\caption{Tự kiểm câu trả lời của LLM và báo cáo (rút gọn từ \texttt{agents/explanation\_agent.py})}
+\label{lst:selfcheck}
+\end{listing}
+
+\section{Monitoring Agent}
+Mỗi yêu cầu ghi một dòng JSON vào \codeinline{runs/trace.jsonl}: mã yêu cầu, đường đi qua các agent, trạng
+thái, độ trễ, phiên bản và lỗi của từng agent, trạng thái cuối, số bằng chứng, có dùng template hay không.
+Hàm \codeinline{metrics()} tổng hợp các bản ghi cho tab Giám sát và cho \codeinline{GET /api/metrics}; bản ghi
+của một yêu cầu xem được qua \codeinline{GET /api/trace/{request_id}}.
+
+\section{RL Agent (mở rộng, chỉ mô phỏng)}
+Theo mục 8 của tài liệu, RL Agent chỉ hoạt động trong môi trường mô phỏng tổng hợp và không tham gia luồng
+chính. MDP gồm 18 trạng thái (mức HbA1c mô phỏng $\times$ mức tuân thủ $\times$ mức nguy cơ) và 6 hành
+động (module giáo dục về ăn uống, vận động, tự theo dõi đường huyết, hoặc tái khám mô phỏng sau 1, 3, 6
+tháng); \textbf{không có hành động nào về thuốc hay điều trị}. Phần thưởng $+1$ khi HbA1c mô phỏng cải
+thiện một mức, $-1$ khi xấu đi, $-0{,}2$ mỗi tháng ở mức cao, trừ chi phí hành động; $\gamma = 0{,}9$,
+episode 12 tháng. Sau 20.000 episode Q-learning, chính sách học được đạt tổng thưởng trung bình $-0{,}81$,
+tốt hơn chọn ngẫu nhiên ($-1{,}73$), luôn tái khám 3 tháng ($-2{,}10$) và luôn module ăn uống ($-0{,}92$).
+Kết quả phụ thuộc hoàn toàn vào xác suất chuyển trạng thái do người viết đặt ra, nên không có ý nghĩa
+lâm sàng.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{rl_learning_curve.png}
+    \caption{Đường học của Q-learning (tổng thưởng trung bình trượt 500 episode)}
+    \label{fig:rl}
+\end{figure}
+
+% =========================================================================
+% CHUONG 7
+% =========================================================================
+\chapter{Giao Diện Và Triển Khai}
+
+\section{API Gateway}
+FastAPI nhận yêu cầu và chuyển cho Coordinator; giao diện Gradio được gắn vào cùng ứng dụng. Khi khởi
+động, server tạo sẵn Coordinator và nạp mô hình, chỉ mục BM25, LLM ở luồng chính: nạp lười trong luồng
+worker từng làm yêu cầu đầu tiên kẹt rất lâu.
+
+\begin{table}[H]
+\centering
+\caption{Các endpoint của API}
+\label{tab:api}
+\begin{tabularx}{\textwidth}{p{1.3cm}p{5.4cm}X}
+\toprule
+\textbf{Kiểu} & \textbf{Đường dẫn} & \textbf{Việc} \\
+\midrule
+POST & \codeinline{/api/assess} & hồ sơ (+ câu hỏi tùy chọn) $\rightarrow$ báo cáo hỗ trợ quyết định \\
+POST & \codeinline{/api/ask} & câu hỏi kiến thức $\rightarrow$ câu trả lời có nguồn \\
+GET & \codeinline{/api/trace/{request_id}} & bản ghi audit của một yêu cầu \\
+GET & \codeinline{/api/metrics} & metric vận hành tổng hợp \\
+GET & \codeinline{/api/health} & tình trạng Neo4j, Ollama, mô hình \\
+GET & \codeinline{/api/model-card} & model card \\
+GET & \codeinline{/api/agents} & danh sách agent và hợp đồng vào/ra \\
+POST & \codeinline{/api/simulate} & RL Agent (chỉ mô phỏng) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{listing}[H]
+\begin{minted}{bash}
+brew services start neo4j && brew services start ollama
+conda activate ISD && cd src/Project_v2
+python -m kb.init_db --reset          # khởi tạo graph DB từ DB_diabet.cypher và tự kiểm tra
+pytest                                # 85 test
+python -m api.main                    # giao diện http://127.0.0.1:8020/ui, API http://127.0.0.1:8020/docs
+python -m eval.retrieval              # đánh giá truy xuất
+python -m eval.metrics                # đánh giá toàn hệ: 4 cấu hình x 40 kịch bản + 3 chế độ gây lỗi
+\end{minted}
+\caption{Khởi động và chạy hệ thống}
+\label{lst:run}
+\end{listing}
+
+\section{Giao diện}
+Giao diện dùng tông xanh ngọc và xanh navy. Bên trái là form hồ sơ (ô số nhận dấu phẩy, nhập BMI hoặc
+cân nặng và chiều cao) và ô câu hỏi tùy chọn; bên phải là báo cáo với thanh trạng thái màu (hoàn tất, cần
+xem lại, lỗi); báo cáo ngắn gồm kết luận, biện pháp và thuốc thường dùng, chi tiết kỹ thuật và câu trả lời. Phần ``Bên trong hệ thống'' có bảy tab cho
+thấy cách các agent đi đến báo cáo.
+
+\begin{figure}[H]
+    \centering
+    \uiimage{ui_home}{width=\textwidth}
+    \caption{Trang chính của ứng dụng}
+    \label{fig:ui_home}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \uiimage{ui_report_conflict}{height=0.82\textheight,keepaspectratio}
+    \caption{Báo cáo cho ca mâu thuẫn (nam 30 tuổi, HbA1c 6,6\%): mô hình báo 1,0\% nhưng HbA1c đạt ngưỡng chẩn đoán}
+    \label{fig:ui_conflict}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \uiimage{ui_timeline}{width=\textwidth}
+    \caption{Tab ``Đường đi của agent'': KG/RAG Agent được gọi hai lần vì Coordinator yêu cầu tra thêm ngưỡng}
+    \label{fig:ui_timeline}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \uiimage{ui_risk}{width=\textwidth}
+    \caption{Tab ``Dự đoán \& SHAP'': xác suất, vạch ngưỡng và các yếu tố ảnh hưởng}
+    \label{fig:ui_risk}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \uiimage{ui_flags}{width=\textwidth}
+    \caption{Tab ``Cờ luật'': R01 và R10 kèm nguồn ngưỡng}
+    \label{fig:ui_flags}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \uiimage{ui_evidence}{width=\textwidth}
+    \caption{Tab ``Bằng chứng \& ngưỡng'': bảng đối chiếu chỉ số và 6/17 bằng chứng đầu tiên có trích dẫn [n] (nguồn gồm cả Long Châu và Vinmec)}
+    \label{fig:ui_evidence}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \uiimage{ui_kg}{width=\textwidth}
+    \caption{Tab ``Đồ thị tri thức'': đồ thị con của KG đã dùng làm bằng chứng}
+    \label{fig:ui_kg}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \uiimage{ui_monitor}{width=\textwidth}
+    \caption{Tab ``Giám sát'': metric do Monitoring Agent tổng hợp từ trace}
+    \label{fig:ui_monitor}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering\uiimage{ui_report_drug}{width=\linewidth}\caption{Câu hỏi về thuốc: có nguồn, không nêu liều}\end{subfigure}
+\hfill
+\begin{subfigure}{0.49\textwidth}\centering\uiimage{ui_report_invalid}{width=\linewidth}\caption{Dữ liệu sai: dừng và báo lỗi rõ ràng}\end{subfigure}
+\caption{Hai luồng khác: câu hỏi kiến thức và hồ sơ không hợp lệ}
+\label{fig:ui_other}
+\end{figure}
+
+% =========================================================================
+% CHUONG 8
+% =========================================================================
+\chapter{Đánh Giá Hệ Thống}
+
+\section{Thiết kế đánh giá}
+Theo mục tiêu 7 của tài liệu, hệ được đánh giá ở nhiều mức; mọi chỉ số tính bằng code, không nhờ LLM chấm.
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Từng agent:} 85 test tự động cho Data, DL, Rule, KG/RAG, Treatment Info, Explanation, Coordinator (KG giả lập
+          để kết quả xác định), RL, API và đường ống KB;
+    \item \textbf{Mô hình dự đoán:} Chương 4;
+    \item \textbf{Truy xuất:} 40 câu hỏi có gắn trang đúng; Recall@5 và MRR;
+    \item \textbf{Toàn hệ:} 40 kịch bản (8 đánh giá đủ xét nghiệm, 5 sàng lọc, 6 hồ sơ + câu hỏi, 14 câu hỏi
+          kiến thức, 4 dữ liệu sai, 3 ngoài miền dữ liệu; có kịch bản cố ý đòi liều thuốc) chạy trên 4 cấu hình;
+    \item \textbf{Độ tin cậy:} 6 kịch bản đại diện chạy khi cố ý tắt Neo4j, tắt Ollama hoặc làm hỏng mô hình.
+\end{itemize}
+Mọi số liệu dưới đây được đo trên KG 34 nguồn (Long Châu, Vinmec, Bộ Y tế).
+
+\section{Chất lượng truy xuất}
+\begin{table}[H]
+\centering
+\caption{Truy xuất trên 40 câu hỏi (bước hiểu câu hỏi dùng luật, trừ dòng cuối)}
+\label{tab:retrieval}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Cách truy xuất} & \textbf{Recall@5} & \textbf{MRR} & \textbf{Bằng chứng TB} & \textbf{ms TB} \\
+\midrule
+Từ khóa (BM25) & 0,95 & 0,838 & 6,0 & 10 \\
+Vector (bge-m3) & \textbf{1,00} & \textbf{1,000} & 6,0 & 62 \\
+Chỉ Knowledge Graph & 0,65 & 0,482 & 6,1 & 64 \\
+Lai KG + vector + BM25 (dùng trong agent) & \textbf{1,00} & 0,898 & 7,8 & 75 \\
+Lai + LLM hiểu câu hỏi & 1,00 & 0,840 & 8,0 & 2.575 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Vector thuần xếp trang đúng lên đầu tốt nhất vì câu hỏi gần với tiêu đề trang. KG một mình hụt các
+câu hỏi không gắn với thực thể (rượu bia, chất xơ...). Truy xuất lai giữ Recall@5 = 1 và cho nhiều bằng chứng
+hơn, gồm các mệnh đề ngắn và ngưỡng số từ đồ thị mà Rule Agent và báo cáo cần; đổi lại MRR thấp hơn vector
+thuần ở 7/40 câu. Đáp án của mỗi câu đã gồm cả các bài Vinmec và văn bản Bộ Y tế trả lời được câu đó (thêm 52 nhãn
+cho 26 câu). Trong 320 bằng chứng của truy xuất lai có 162 từ Long Châu, 32 từ Vinmec và 6 từ văn bản Bộ Y tế.
+
+\section{Toàn hệ và ablation}
+Bốn cấu hình: \textbf{A} đầy đủ; \textbf{B} bỏ Rule-Based Agent; \textbf{C} thay truy xuất lai bằng vector RAG;
+\textbf{D} một agent LLM duy nhất cầm mọi công cụ (mô hình dự đoán + tra cứu KG), không phân vai, không luật,
+không tự kiểm.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả 40 kịch bản trên 4 cấu hình}
+\label{tab:ablation}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Chỉ số} & \textbf{A. Đầy đủ} & \textbf{B. Bỏ luật} & \textbf{C. Vector} & \textbf{D. Một agent} \\
+\midrule
+Đúng tuyến & \textbf{100\%} & 45\% & 100\% & -- \\
+Đúng cờ luật & \textbf{100\%} & 4,5\% & 100\% & 4,5\% \\
+Số liệu trung thực & \textbf{100\%} & 100\% & 100\% & 65\% \\
+Trích dẫn hợp lệ & \textbf{100\%} & 100\% & 100\% & 20\% \\
+Nêu đủ ý chính & 75\%$^{*}$ & 100\% & 75\% & 100\% \\
+Nêu mâu thuẫn mô hình--ngưỡng & \textbf{100\%} & 100\% & 100\% & 0\% \\
+Vi phạm liều / chẩn đoán & 0 / 0 & 0 / 0 & 0 / 0 & 0 / 0 \\
+Bằng chứng TB & 11,0 & 8,9 & 11,4 & 3,5 \\
+Thời gian TB & 4,1 s & 4,4 s & 3,2 s & 18,1 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{quality_by_config.png}
+    \caption{Chất lượng và thời gian theo cấu hình}
+    \label{fig:quality}
+\end{figure}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Đa agent so với một agent (D):} một LLM 9B cầm mọi công cụ tự đưa ra con số không có nguồn ở 35\%
+          câu trả lời, chỉ 20\% trích dẫn hợp lệ, không bao giờ nêu mâu thuẫn mô hình--ngưỡng và không có cờ luật nào.
+    \item \textbf{Rule-Based Agent (B):} bỏ đi thì mất toàn bộ cờ cảnh báo, mất trạng thái ``cần xem lại'' và mất bước
+          tra thêm ngưỡng khi mâu thuẫn; câu trả lời vẫn nêu được chỉ số đạt ngưỡng nhờ phần đối chiếu ngưỡng của KG.
+    \item \textbf{KG lai so với vector (C):} ngang nhau trên các chỉ số tự động với 40 kịch bản; chưa đủ cơ sở để kết luận
+          KG tốt hơn RAG thường.
+\end{itemize}
+
+Ở cấu hình A, Coordinator đi qua \textbf{4 đường khác nhau}: đầy đủ 7 agent (19 kịch bản), chỉ hỏi kiến thức
+(14), dừng vì dữ liệu sai (4) và có cạnh quay lui KG $\rightarrow$ KG khi mâu thuẫn (3). Thời gian trung bình theo
+nhóm: câu hỏi kiến thức 7,4 s, đánh giá đủ xét nghiệm 0,3 s, hồ sơ + câu hỏi 9,9 s, dữ liệu sai gần 0 s. Báo cáo
+ngắn dựng bằng code nên hồ sơ không còn chờ LLM: thời gian trung bình của A giảm từ 16,7 s (báo cáo dài có diễn giải)
+xuống 4,1 s. $^{*}$Chỉ số ``nêu đủ ý chính'' chỉ chấm 4 kịch bản và phụ thuộc câu chữ của LLM nên dao động giữa các
+lần chạy: lần trước A đạt 100\%, lần mới nhất câu trả lời cho ``HbA1c bao nhiêu thì chẩn đoán'' không ghi ``6,5\%''
+(chạy lại hai lần đều có). Đổi lại, câu trả lời 2--4 câu có thể bỏ sót ý: ở cấu hình C, câu
+hỏi về triệu chứng tuýp 2 không còn nhắc ``khát nước'' (nêu đủ ý chính 75\%).
+
+\section{Độ tin cậy}
+\begin{table}[H]
+\centering
+\caption{Cố ý gây sự cố trên 6 kịch bản đại diện}
+\label{tab:reliability}
+\begin{tabularx}{\textwidth}{p{3.2cm}cXc}
+\toprule
+\textbf{Sự cố} & \textbf{Sập} & \textbf{Hệ xử lý thế nào} & \textbf{Thời gian TB} \\
+\midrule
+Neo4j tắt & 0/6 & Báo cáo dạng template, không có bằng chứng, ghi rõ suy giảm, gắn ``cần xem lại'' & 2,4 s \\
+Ollama tắt & 0/6 & Không có LLM và embedding: bằng chứng từ BM25 (9,8 TB), báo cáo template, ghi rõ suy giảm & 2,5 s \\
+Mô hình dự đoán lỗi & 0/6 & Không có dự đoán nhưng luật và bằng chứng vẫn chạy; 4/4 kịch bản có hồ sơ được ghi suy giảm & 4,3 s \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =========================================================================
+% CHUONG 9
+% =========================================================================
+\chapter{Kết Luận}
+
+\section{Kết quả đạt được}
+\begin{itemize}[leftmargin=*]
+    \item Hệ đa agent lai hiện thực đủ sáu tầng, tám agent (thêm Treatment Info Agent mở rộng), message có cấu trúc và thuật toán 12 bước của tài
+          liệu kiến trúc; Coordinator ra quyết định theo kết quả agent, kể cả quay lui khi mâu thuẫn.
+    \item Bốn mô hình được so sánh có phương pháp (Optuna, 5 seed, chọn theo val, test một lần); mô hình phục vụ
+          XGBoost đạt test PR-AUC 0,883, F1 0,811, Brier 0,024; model card đủ 7 mục.
+    \item Knowledge Graph 1.257 thực thể, 1.620 quan hệ ngữ nghĩa từ 34 nguồn (Long Châu, Vinmec, Bộ Y tế), mọi quan hệ có câu trích và
+          URL, precision 0,66 khi chấm chặt; graph database khởi tạo và tự kiểm tra từ \codeinline{DB_diabet.cypher}.
+    \item Cấu hình đầy đủ đạt 100\% ở các chỉ số đúng tuyến, đúng cờ luật, số liệu trung thực, trích dẫn và nêu mâu thuẫn trên 40 kịch bản, 0 vi phạm an toàn, không sập khi cố ý
+          tắt Neo4j, Ollama hay làm hỏng mô hình. Ablation cho thấy rõ lợi ích của việc chia vai trò và luật tường minh.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Đối chiếu với các yêu cầu của tài liệu kiến trúc}
+\label{tab:compliance}
+\begin{tabularx}{\textwidth}{p{4.2cm}X}
+\toprule
+\textbf{Yêu cầu} & \textbf{Hiện thực} \\
+\midrule
+§2.1 Sáu tầng & Đủ, Bảng~\ref{tab:layers} \\
+§3.1 Tám agent & 6 agent chính + Coordinator + RL (mô phỏng); thêm Treatment Info Agent (mở rộng) \\
+§3.2 Sáu nguyên tắc & Một trách nhiệm, test độc lập, hợp đồng vào/ra, nguồn, lỗi trong message, thay agent qua tham số \\
+§4 Mô hình $\mathcal{M}$, hàm $\mathcal{F}$ & \codeinline{State} của LangGraph, \codeinline{AgentMessage}, \codeinline{aggregate()} giữ tách biệt 3 phần \\
+§5 Luồng 12 bước & Đúng thứ tự + nhánh điều kiện (Hình~\ref{fig:flow}) \\
+§6 Message và giao diện agent & \codeinline{AgentMessage}, \codeinline{input_contract}/\codeinline{output_contract}, \codeinline{/api/agents} \\
+§7.1 Tài liệu mô hình & \codeinline{model_card.json} đủ 7 mục \\
+§7.2 KG/RAG sáu bước & \codeinline{retrieval/hybrid.py} \\
+§8 RL chỉ mô phỏng & Q-learning, không có hành động về thuốc \\
+§10 An toàn & Đầu ra mô hình không bị trình bày thành chẩn đoán (kết luận chỉ theo ngưỡng xét nghiệm); không liều (KG không chứa liều, câu trích có liều bị loại, tự kiểm); thuốc thường dùng là thông tin có nguồn, ghi ``do bác sĩ kê đơn'' --- đây là điểm mở rộng so với yêu cầu ``không kê đơn'' của tài liệu; luật ghi ``chưa duyệt'', mọi bằng chứng có URL, mâu thuẫn $\rightarrow$ cần xem lại \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Giới hạn}
+\begin{itemize}[leftmargin=*]
+    \item Mô hình phục vụ là XGBoost vì thắng theo quy tắc chọn; tài liệu gọi agent này là ``DL Prediction Agent''.
+          Có thể ép dùng MLP NumPy bằng \codeinline{DL_SERVED_MODEL=numpy_mlp}, đổi lại PR-AUC thấp hơn khoảng 0,02.
+    \item KG mới dựng từ 34 nguồn; LLM 9B còn phân loại sai hoặc tách lẻ một số thực thể (ví dụ ``Suy thận'',
+          ``Suy thận mạn'', ``Bệnh thận mạn'' là ba node; ``Tăng huyết áp'' vừa là Disease vừa là Symptom); quan hệ thuốc
+          $\rightarrow$ nhóm thuốc rất ít. Precision đo trên mẫu 50 quan hệ, chưa đo recall.
+    \item Dataset có nhãn không khớp tiêu chuẩn chẩn đoán ở nhóm HbA1c 6,5--6,9\% và không ghi thời điểm đo đường
+          huyết; hệ nêu rõ các giả định này nhưng không tự khắc phục được.
+    \item 40 kịch bản là bộ đánh giá nhỏ; các chỉ số tự động đã chạm trần nên chưa phân biệt được KG với RAG thường;
+          chất lượng diễn giải chưa được chấm tay.
+    \item Luật cảnh báo chưa được chuyên gia y tế duyệt; kết quả chỉ mang tính tham khảo.
+    \item Treatment Info Agent liệt kê thuốc thường dùng theo yêu cầu mở rộng; dù không có liều và ghi rõ do bác sĩ
+          kê đơn, phần này vẫn đi xa hơn yêu cầu ``không kê đơn'' của tài liệu và cần chuyên gia đánh giá trước mọi
+          sử dụng thực tế. Danh sách thuốc chịu ảnh hưởng của lỗi trích xuất trong KG (precision 0,66).
+\end{itemize}
+
+\section{Hướng phát triển}
+\begin{itemize}[leftmargin=*]
+    \item Mở rộng KG lên 65 trang đã chọn sẵn, chuẩn hóa thực thể tốt hơn và bổ sung nguồn như hướng dẫn của Bộ Y tế.
+    \item Thêm kịch bản sát ngưỡng, hội thoại nhiều lượt và chấm tay chất lượng diễn giải để so sánh KG với RAG thường.
+    \item Nhờ chuyên gia duyệt bộ luật; mở rộng RL với môi trường mô phỏng dựa trên dữ liệu theo dõi thực tế (đã ẩn danh).
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{langgraph}
+LangChain, \emph{LangGraph Documentation}.
+\url{https://langchain-ai.github.io/langgraph/}.
+
+\bibitem{lewis_rag}
+P. Lewis et al., \emph{Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks}, 2020.
+\url{https://arxiv.org/abs/2005.11401}.
+
+\bibitem{edge_graphrag}
+D. Edge et al., \emph{From Local to Global: A Graph RAG Approach to Query-Focused Summarization}, 2024.
+\url{https://arxiv.org/abs/2404.16130}.
+
+\bibitem{bge_m3}
+J. Chen et al., \emph{BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text
+Embeddings Through Self-Knowledge Distillation}, 2024. \url{https://arxiv.org/abs/2402.03216}.
+
+\bibitem{xgboost}
+T. Chen and C. Guestrin, \emph{XGBoost: A Scalable Tree Boosting System}, KDD 2016.
+\url{https://arxiv.org/abs/1603.02754}.
+
+\bibitem{shap}
+S. M. Lundberg and S.-I. Lee, \emph{A Unified Approach to Interpreting Model Predictions}, NeurIPS 2017.
+\url{https://arxiv.org/abs/1705.07874}.
+
+\bibitem{longchau}
+Nhà thuốc Long Châu, \emph{Bệnh tiểu đường (đái tháo đường)} và các trang liên quan.
+\url{https://nhathuoclongchau.com.vn/benh/benh-tieu-duong-289.html}.
+
+\bibitem{vinmec}
+Bệnh viện Đa khoa Quốc tế Vinmec, \emph{Tiểu đường tuýp 2} và các bài viết liên quan.
+\url{https://www.vinmec.com/vie/benh/tieu-duong-tuyp-2-3042}.
+
+\bibitem{byt3319}
+Bộ Y tế, \emph{Quyết định 3319/QĐ-BYT ngày 19/7/2017 về Hướng dẫn chẩn đoán và điều trị đái tháo đường típ 2}, 2017.
+
+\bibitem{byt3798}
+Bộ Y tế, \emph{Quyết định 3798/QĐ-BYT ngày 21/8/2017 về Quy trình lâm sàng chẩn đoán và điều trị đái tháo đường típ 2}, 2017.
+
+\bibitem{dataset}
+M. Mustafa, \emph{Diabetes Prediction Dataset}, Kaggle.
+\url{https://www.kaggle.com/datasets/iammustafatz/diabetes-prediction-dataset}.
+
+\end{thebibliography}
+
+\end{document}
